@@ -1,0 +1,3719 @@
+{
+  "CORE-GH": {
+    "name": "Global Humanities",
+    "credits": 4,
+    "cat": "GH",
+    "prereqs": [],
+    "note": "",
+    "programs": [],
+    "description": ""
+  },
+  "CORE-MV": {
+    "name": "Modern Vietnamese Culture and Society",
+    "credits": 4,
+    "cat": "MV",
+    "prereqs": [],
+    "note": "",
+    "programs": [],
+    "description": ""
+  },
+  "CORE-QR": {
+    "name": "Quantitative Reasoning in the AI Age",
+    "credits": 4,
+    "cat": "QUEST",
+    "prereqs": [],
+    "note": "",
+    "programs": [],
+    "description": ""
+  },
+  "CORE-SI": {
+    "name": "Scientific Inquiry",
+    "credits": 4,
+    "cat": "IDEAS",
+    "prereqs": [],
+    "note": "",
+    "programs": [],
+    "description": ""
+  },
+  "CORE105": {
+    "name": "Design and Systems Thinking",
+    "credits": 4,
+    "cat": "IDEAS",
+    "prereqs": [],
+    "note": "",
+    "programs": [],
+    "description": ""
+  },
+  "ARTS101": {
+    "name": "Introduction to Visual Studies",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Introduces interdisciplinary approaches to visual studies, culture, and theory to analyze and interpret images across multiple cultural realms."
+  },
+  "ARTS102": {
+    "name": "Introduction to Art History and Theory",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Introduces the tools, key theoretical investigations, and methods of interpretation that have informed the study of art."
+  },
+  "ARTS103": {
+    "name": "Introduction to Photography History and Theory",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS101"
+      ],
+      [
+        "SOCI102"
+      ]
+    ],
+    "note": "SOCI102 or equivalent",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Cross-listed with SOCI. Offers an introductory survey of the diverse and pervasive field of photography from its origin to the current digital moment."
+  },
+  "ARTS104": {
+    "name": "Introduction to Video and Film Production",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Introduces the basic elements of recording and combining images and sound using various kinds of digital equipment."
+  },
+  "ARTS105": {
+    "name": "Introduction to Film History and Theory",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Provides a historical and theoretical introduction to film and cinema, with a focus on its capacity to play with space, time, and storytelling."
+  },
+  "ARTS106": {
+    "name": "Dance and Performance Production",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Introduces students to both the theoretical and practical fundamentals of dance, and the ways in which dance performances are produced."
+  },
+  "ARTS107": {
+    "name": "2D/3D Foundations",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Introduces the fundamentals of visual language including shape, light, composition, color theory, perspective and materiality."
+  },
+  "ARTS108": {
+    "name": "Introduction to Theater and Performance",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Introduces theater as a practice, providing an overview of its developmental history while introducing students to its experimental forms."
+  },
+  "ARTS112": {
+    "name": "Basic Drawing",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Introduces the fundamentals of observational drawing."
+  },
+  "ARTS202": {
+    "name": "Arts of Southeast Asia",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Presents an overview of the arts of Southeast Asia, providing students with an understanding of how the region has come to be understood as a nexus of cultural flows."
+  },
+  "ARTS203": {
+    "name": "Global Modern Art",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS101"
+      ]
+    ],
+    "note": "one 200-level ARTS course",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Introduces students to significant artists and movements in modern art across global contexts from the nineteenth century to the 1960s."
+  },
+  "ARTS204": {
+    "name": "Narrative",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS101"
+      ],
+      [
+        "ARTS104"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Helps students understand basic narrative concepts, deconstruct narrative agendas, and develop alternative storytelling strategies."
+  },
+  "ARTS206": {
+    "name": "Principles of Acting",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS101"
+      ],
+      [
+        "ARTS104",
+        "ART106",
+        "ART108"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Trains the student actor in the beginning skills of the craft."
+  },
+  "ARTS207": {
+    "name": "Visualizing Vietnam",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Cross-listed with VS. Surveys key topics and themes in Vietnamese modern and contemporary art and visual culture."
+  },
+  "ARTS209": {
+    "name": "Issues in Contemporary Photography",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS101"
+      ],
+      [
+        "ARTS103"
+      ],
+      [
+        "SOCI102"
+      ]
+    ],
+    "note": "or equivalent",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Cross-listed with SOCI. Offers fresh perspectives on existing debates in the field of photography through hands-on engagement with styles and concepts."
+  },
+  "ARTS210": {
+    "name": "AI & Digital Media Arts",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS112"
+      ],
+      [
+        "ARTS107"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Focuses on the nature and cultural impact of AI and digital media by looking at a wide range of artifacts and practices associated with that them."
+  },
+  "ARTS211": {
+    "name": "Alien, Uncanny, Strange: Themes in East Asian Film and Media",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS101"
+      ],
+      [
+        "ARTS105"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Tag: EAS. Examines film and media primarily from East Asia that are concerned with the gap between the familiar and the unfamiliar."
+  },
+  "ARTS212": {
+    "name": "Interdisciplinary Drawing",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS107"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Explores drawing as an interdisciplinary tool of documentation, expression, and experimentation across diverse fields."
+  },
+  "ARTS213": {
+    "name": "Dance Creation to Performance",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS106"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Introduces students to the fundamentals of dance creativity and choreography, in order to curate a full dance performance."
+  },
+  "ARTS214": {
+    "name": "Memories, Screens, and Theaters in Contemporary Chinese-Language Cinema",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS101"
+      ],
+      [
+        "ARTS105"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Tag: EAS. Offers a new way to think about changing spectatorship practices while also introducing Chinese-language cinema from the late 1980s."
+  },
+  "ARTS215": {
+    "name": "Directing Workshop",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS101"
+      ],
+      [
+        "ARTS104"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Helps students learn and master necessary directing skills, including script analysis, building a film�s atmosphere, and working with a crew."
+  },
+  "ARTS216": {
+    "name": "Theater Writing",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS108",
+        "LIT101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Cross-listed with LIT. Offers the tools for the specificity required to write technical documents (scripts) from which a theatrical world is constructed."
+  },
+  "ARTS217": {
+    "name": "Communication Design Portfolio",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS107"
+      ],
+      [
+        "ARTS112"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Challenges students to conceptualize, create, and critique communication design projects."
+  },
+  "ARTS218": {
+    "name": "Short-Form Video Production",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS101"
+      ],
+      [
+        "ARTS104"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 Credits. Introduces students to the creative and technical dimensions of short-form video production for both social media and experimental contexts."
+  },
+  "ARTS298": {
+    "name": "Independent Study",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. An independent study course subject to approval."
+  },
+  "ARTS301": {
+    "name": "Contemporary Asian Artists",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS101"
+      ]
+    ],
+    "note": "one 200-level ARTS course",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Introduces works by Asian artists from 1960 to the present, in mediums that include painting, sculpture, installation, and moving image."
+  },
+  "ARTS302": {
+    "name": "Documentary Filmmaking",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS101"
+      ],
+      [
+        "ARTS104"
+      ]
+    ],
+    "note": "one 200-level ARTS course",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Covers documentary filmmaking�s fundamental concepts: shooting, editing, and documentary storytelling."
+  },
+  "ARTS303": {
+    "name": "Sound Art",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS101"
+      ]
+    ],
+    "note": "two 200-level ARTS courses",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Covers the history of sound in contemporary art and different ways of thinking about sound and listening."
+  },
+  "ARTS304": {
+    "name": "Gender and Sexuality in East Asian Film and Fiction",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS105",
+        "LIT201"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Cross-listed with LIT; Tags: EAS; GSS. Investigates various performances of gender and how they operate under regulatory structures in East Asian literature and film."
+  },
+  "ARTS305": {
+    "name": "Curating in Context",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS101"
+      ]
+    ],
+    "note": "two 200-level ARTS courses",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Focuses on what it means to curate as a critical and creative practice, and how curators conceive stories within specific contexts."
+  },
+  "ARTS306": {
+    "name": "The Moving Body on Screen",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS104"
+      ],
+      [
+        "ARTS106"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Focuses on the art of dance choreography for film, and the basics of filming dance and choreographing specifically for the camera."
+  },
+  "ARTS307": {
+    "name": "Animation and Graphic Media in East Asia",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS211",
+        "ARTS214",
+        "LIT201"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Cross-listed with LIT; Tag: EAS. Examines how animation and graphic media pervade different cultural, political, and economic contexts in East Asia."
+  },
+  "ARTS308": {
+    "name": "Projects in Sculpture",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS107"
+      ],
+      [
+        "ARTS112"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Focuses on the exploration of materials and techniques of sculpture as they relate to contemporary studio practice."
+  },
+  "ARTS309": {
+    "name": "Advanced Narrative Film Production",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS101"
+      ],
+      [
+        "ARTS104"
+      ],
+      [
+        "ARTS204",
+        "ARTS215",
+        "ARTS218",
+        "ARTS302"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Engages students in core creative roles in filmmaking by guiding them through the production of a short film that meets industry standards."
+  },
+  "ARTS312": {
+    "name": "Advanced Topics in Painting",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS107"
+      ],
+      [
+        "ARTS112"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Expands art fundamentals through the development of an oil painting practice for both traditional and contemporary painting methods."
+  },
+  "ARTS313": {
+    "name": "Aesthetics and Violence",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS101"
+      ],
+      [
+        "SOCI102"
+      ]
+    ],
+    "note": "two 200-level courses in ARTS or SOCI or both",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Cross-listed with SOCI. Investigates the relation of rhetoric, epistemology, and aesthetics, and their relation to the global histories of violence."
+  },
+  "ARTS314": {
+    "name": "Advanced Readings in Art Criticism and Theory",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS102"
+      ],
+      [
+        "ARTS202",
+        "ARTS203",
+        "ARTS207"
+      ]
+    ],
+    "note": "two of the following: ARTS202, ARTS203, or ARTS207",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Expands knowledge of influential texts in art history and theory and develops a deconstructive approach to them through slow, close reading and discussion."
+  },
+  "ARTS315": {
+    "name": "Advanced Studio Project",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "ARTS107"
+      ],
+      [
+        "ARTS112"
+      ],
+      [
+        "ARTS212",
+        "ARTS210",
+        "ARTS217",
+        "ARTS215",
+        "ARTS208"
+      ]
+    ],
+    "note": "two of the following: ARTS212, ARTS210, ARTS217, ARTS215, or ARTS208",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. Guides students in developing a self-directed studio art project while critically reflecting on their creative practice across diverse media."
+  },
+  "ARTS398": {
+    "name": "Independent Study",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "ARTS"
+    ],
+    "description": "4 credits. An independent study course subject to approval. ARTS401/402. Capstone. 8 credits total. A one-year-long research and/or creative project to be completed in the last year of study. BUS 101. Business Essentials. 4 credits. Explores how businesses operate through the lens of the BPS minor. Covers marketing, strategy, finance, and organizations to show how functional areas integrate to build value."
+  },
+  "BPS201": {
+    "name": "Case Study Research Methods",
+    "credits": 4,
+    "cat": "ELE",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "BPS"
+    ],
+    "description": "4 credits. Cross-listed with SOCI. Introduces case study methodology as a core qualitative research approach in the social sciences, equipping students with the skills to design and conduct rigorous case-based research to analyze, test, and develop theory."
+  },
+  "BPS202": {
+    "name": "Introduction to Entrepreneurship",
+    "credits": 4,
+    "cat": "ELE",
+    "prereqs": [
+      [
+        "BPS101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "BPS"
+    ],
+    "description": "4 credits. Immerses students in the entrepreneurial mindset and process, guiding them from problem identification to validated solutions and sustainable business models through real-world experimentation, teamwork, and reflection."
+  },
+  "BPS203": {
+    "name": "Marketing Strategy",
+    "credits": 4,
+    "cat": "ELE",
+    "prereqs": [
+      [
+        "BPS101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "BPS"
+    ],
+    "description": "4 credits. Develops students� ability to design and execute effective marketing strategies by integrating analytical tools, creative frameworks, and real-world collaboration to create customer value and drive sustainable business growth."
+  },
+  "CS101": {
+    "name": "Introduction to Programming",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "None (CS104 recommended)",
+    "programs": [
+      "CS"
+    ],
+    "description": "4 credits. Equips students with skills to solve computational problems using a high-level programming language, covering fundamental constructs and basic object-oriented concepts."
+  },
+  "CS103": {
+    "name": "Programming for Data Science and Visualization",
+    "credits": 4,
+    "cat": "QUEST",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "CS"
+    ],
+    "description": "4 credits. Provides skills to analyze data across domains, visualize it, and use Python for data-driven decision-making."
+  },
+  "CS104": {
+    "name": "Introduction to Computer Science",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "CS"
+    ],
+    "description": "4 credits. Teaches the basics of computer science, programming, and data science, covering topics like web development, networks, and systems."
+  },
+  "CS201": {
+    "name": "Data Structures & Algorithms",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "CS101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "CS"
+    ],
+    "description": "4 credits. Builds on programming fundamentals with a focus on object-oriented programming, data structures, basic algorithms, and their analysis."
+  },
+  "CS203": {
+    "name": "Computer Organization",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "CS"
+    ],
+    "description": "4 credits. Introduces the design and implementation of computer systems from digital logic to the hardware-software interface."
+  },
+  "CS207": {
+    "name": "Software Construction",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "CS201"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "CS"
+    ],
+    "description": "4 credits. Strengthens object-oriented concepts and skills in developing software systems, including design patterns and team-based Android application development."
+  },
+  "CS208": {
+    "name": "Machine Learning for Data Science",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "CS103"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "CS"
+    ],
+    "description": "4 credits. Provides a basic understanding of machine learning principles and practical skills for building predictive analytics solutions across various domains."
+  },
+  "CS210": {
+    "name": "Computer Networks",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "CS201"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "CS"
+    ],
+    "description": "4 credits. Offers an in-depth study of computer network architectures, protocols, and implementation, using the Internet as a primary example."
+  },
+  "CS211": {
+    "name": "Operating Systems",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "CS201"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "CS"
+    ],
+    "description": "4 credits. Introduces fundamental concepts and principles of modern operating systems, including concurrency, memory management, and file systems."
+  },
+  "CS212": {
+    "name": "Programming Language Paradigms",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "CS201"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "CS"
+    ],
+    "description": "4 credits. Explores foundational concepts of modern programming languages and compares significant programming paradigms like imperative, object-oriented, and functional programming."
+  },
+  "CS301": {
+    "name": "Foundations of Software Engineering",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "CS207"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "CS"
+    ],
+    "description": "4 credits. Teaches the processes for developing large-scale software systems, including requirements of analysis, design, documentation, implementation, and testing through a major project."
+  },
+  "CS302": {
+    "name": "Algorithms & Theory of Computing",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "CS201"
+      ],
+      [
+        "MATH202"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "CS"
+    ],
+    "description": "4 credits. Provides techniques for designing efficient algorithms and introduces computational models to understand problem decidability and tractability."
+  },
+  "CS303": {
+    "name": "Human-Computer Interaction",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "One 200-level CS course",
+    "programs": [
+      "CS"
+    ],
+    "description": "4 credits. Explores methods for designing and evaluating effective user interfaces, including prototyping and user-centered design approaches."
+  },
+  "CS304": {
+    "name": "Database Systems",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "CS201"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "CS"
+    ],
+    "description": "4 credits. Offers a comprehensive examination of relational database design and implementation, including SQL, concurrency, and an introduction to NoSQL."
+  },
+  "CS306": {
+    "name": "Computer Security",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "CS211"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "CS"
+    ],
+    "description": "4 credits. Studies security principles and practices for network and computer systems, covering attacks, cryptography, and defense techniques."
+  },
+  "CS307": {
+    "name": "Machine Learning",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "CS201"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "CS"
+    ],
+    "description": "4 credits. Introduces the principles behind supervised, unsupervised, and reinforcement learning algorithms and their design."
+  },
+  "CS310": {
+    "name": "Web Applications & Human-Computer Interaction",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "CS201"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "CS"
+    ],
+    "description": "4 credits."
+  },
+  "CS311": {
+    "name": "Advanced Deep Learning",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "CS313"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "CS"
+    ],
+    "description": "4 credits. Provides an understanding of advanced deep neural network architectures and algorithms for deriving practical AI solutions in domains like computer vision and NLP."
+  },
+  "CS312": {
+    "name": "Natural Language Processing",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "CS201"
+      ],
+      [
+        "MATH103"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "CS"
+    ],
+    "description": "4 credits. Introduces fundamental concepts in NLP, from statistical models to large language models, and their applications like translation and summarization."
+  },
+  "CS313": {
+    "name": "Deep Learning for AI",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "CS208"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "CS"
+    ],
+    "description": "4 credits. Provides a good understanding of deep neural networks and algorithms for building practical AI solutions in fields like economics, fintech, and computer vision."
+  },
+  "CS314": {
+    "name": "Applied Probabilistic Machine Learning",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "CS208",
+        "MATH205",
+        "MATH308"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "CS"
+    ],
+    "description": "4 credits. Introduces probabilistic approaches to machine learning, with an emphasis on intuition, computation, and practical applications."
+  },
+  "IS210": {
+    "name": "Bioinformatics",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "One 200-level CS course",
+    "programs": [
+      "IS"
+    ],
+    "description": "4 credits. Cross-listed with IS. Introduces computational methods to analyze biological data for answering research questions in biology and medicine."
+  },
+  "ECON101": {
+    "name": "Principles of Economics 1",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. A comprehensive introduction to the principles of microeconomics, focusing on the decision-making processes of individuals and firms in the allocation of scarce resources."
+  },
+  "ECON102": {
+    "name": "Economic Methods",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. Introduces basic concepts, methods, and fundamental rules in statistics and mathematics used for rigorous economic analysis."
+  },
+  "ECON103": {
+    "name": "Principles of Economics 2",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. A principles-level course in macroeconomics that investigates the macroeconomic forces and phenomena present in daily life, such as GDP, economic growth, inflation, unemployment, etc."
+  },
+  "ECON201": {
+    "name": "Microeconomic Analysis",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "ECON101"
+      ],
+      [
+        "ECON102"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. Tag: BPS. Introduces students to the microeconomic analysis toolkit to analyze and evaluate market outcomes from the decisions of individuals and organizations."
+  },
+  "ECON203": {
+    "name": "Macroeconomic Analysis",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "ECON102"
+      ],
+      [
+        "ECON103"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. Tag: BPS. An intermediate-level macroeconomics course that studies macroeconomic theories to rationalize current events, both local and global, and their effects on Vietnam."
+  },
+  "ECON209": {
+    "name": "Econometrics",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "ECON102"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. Cross-listed with MATH. Introduces students to econometric methods and the principles of causal inference used to analyze relationships between economic variables."
+  },
+  "ECON211": {
+    "name": "Game Theory",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "ECON101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. Dives into the world of game theory to understand how individuals make decisions in strategic situations across business, politics, and social interactions."
+  },
+  "ECON212": {
+    "name": "Cost-Benefit Analysis & Project Evaluation",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "ECON101"
+      ],
+      [
+        "ECON102",
+        "MATH105"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. Develops a framework for the economy-wide analysis of proposed public and private projects using applied financial, economic, and social cost-benefit analysis."
+  },
+  "ECON213": {
+    "name": "Financial Management",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "ECON101",
+        "ECON103"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. Tag: BPS. Introduces the basic economics underlying key financial management decisions taken by firms, from capital budgeting to portfolio theory."
+  },
+  "ECON214": {
+    "name": "Political Economy",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "ECON101",
+        "ECON103"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. Tag: BPS. Explores the dynamic interplay between politics and economics, examining how political institutions and policy choices shape economic outcomes and societal well-being."
+  },
+  "ECON215": {
+    "name": "Investment Management",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "ECON101",
+        "ECON103"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. Tag: BPS. Introduces the fundamental economic principles that underpin key investment decisions made by individuals and institutions."
+  },
+  "ECON303": {
+    "name": "Economics of Education",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "ECON201"
+      ],
+      [
+        "ECON209"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. Explores how economists think about education and specific policies, addressing concepts like school choice, teacher merit pay, and school funding."
+  },
+  "ECON305": {
+    "name": "Behavioral Economics",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "ECON101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. Cross-listed with PSY. Investigates how economic and psychological theories explain decisions under uncertainty, over time, and in social contexts."
+  },
+  "ECON306": {
+    "name": "Economic Development",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "ECON201"
+      ],
+      [
+        "ECON209"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. Tag: BPS. Explores key questions in economic development, from the structural factors affecting nations to the microeconomic lives of the poor."
+  },
+  "ECON309": {
+    "name": "The Economics of Corruption",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "ECON201"
+      ],
+      [
+        "ECON209"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. Tag: BPS. Delves into the multifaceted world of corruption, exploring its definitions, causes, consequences, and potential remedies."
+  },
+  "ECON310": {
+    "name": "Dynamic Macroeconomics",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "ECON201"
+      ],
+      [
+        "ECON203"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. Focuses on understanding the micro- foundations that drive real business cycle fluctuations, economic growth, consumption, and investment."
+  },
+  "ECON311": {
+    "name": "Market Design",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "ECON201"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. Explores how the specific details of how demand and supply meet, such as in different auction formats, can profoundly impact market outcomes."
+  },
+  "ECON312": {
+    "name": "International Finance",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "ECON201",
+        "ECON203"
+      ],
+      [
+        "ECON209"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. Tag: BPS. Covers the fundamental concepts of international finance, emphasizing the operation of foreign exchange markets and international parity relationships."
+  },
+  "ECON313": {
+    "name": "Economics of Consumption",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "ECON201",
+        "ECON203"
+      ],
+      [
+        "ECON209"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. Focuses on testing macroeconomic theories of consumption, developing microeconomic models of consumers, and evaluating the effects of economic policies on individuals and households."
+  },
+  "ECON314": {
+    "name": "Industrial Organization",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "ECON101"
+      ],
+      [
+        "ECON102"
+      ],
+      [
+        "ECON201",
+        "ECON211"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. Examines the strategic interactions of firms in imperfectly competitive markets and the public policies regulating them."
+  },
+  "ECON315": {
+    "name": "International Trade",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "ECON201"
+      ],
+      [
+        "ECON209"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. Tag: BPS. Covers basic theories of international trade and their application to quantifying gains from trade and designing optimal policies."
+  },
+  "ECON316": {
+    "name": "Advanced Financial Management",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "ECON213"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. Tag: BPS. Builds on Financial Management to explore advanced topics like mergers and acquisitions, business valuation, and corporate restructuring."
+  },
+  "ECON317": {
+    "name": "Environmental Economics and Policy: Applications in Vietnam and Global Contexts",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "ECON201"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "Prerequisites: ECON201."
+  },
+  "ECON318": {
+    "name": "Time Series Econometrics",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "ECON209"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ECON"
+    ],
+    "description": "4 credits. Tag: BPS. Covers concepts in time series econometrics, from forecasting and modeling volatility to more advanced methods like extreme value analysis."
+  },
+  "ENG102": {
+    "name": "Engineering Exploration: Sink or Swim",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "ENG"
+    ],
+    "description": "4 credits. Uses engineering analysis and physics to model and design systems like boats and robots through hands-on projects."
+  },
+  "ENG104": {
+    "name": "Sensors, Measurement, and Analysis",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "ENG"
+    ],
+    "description": "4 credits. Covers experimental investigation, sensor design, and data analysis for measuring physical properties like temperature and pressure."
+  },
+  "ENG105": {
+    "name": "Sense, Think, Act: Principle of Smart Systems",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "ENG"
+    ],
+    "description": "4 credits. Introduces foundational concepts and hands-on skills for building intelligent systems using sensors, programming, and actuators like Arduino."
+  },
+  "ENG201": {
+    "name": "Product Development",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "ENG"
+    ],
+    "description": "4 credits. Develops product mindset and skills from idea to launch, focusing on user personas, prototyping, and stakeholder communication, often with digital products."
+  },
+  "ENG202": {
+    "name": "Intelligent Robot Studio: From Theory to Practice",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "ENG"
+    ],
+    "description": "4 credits. Combines robotics theory with hands-on projects to build and program autonomous robots using AI and engineering design."
+  },
+  "ENG206": {
+    "name": "Computer Modeling and Simulation",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "ENG"
+    ],
+    "description": "4 credits. Focuses on computer modeling and simulation techniques for engineering applications."
+  },
+  "ENG207": {
+    "name": "Mechanical Design",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "ENG"
+    ],
+    "description": "4 credits. Covers principles of mechanical design using CAD, considering factors like materials, manufacturing, and kinematics to meet user requirements."
+  },
+  "ENG208": {
+    "name": "Electronic Devices and Circuits",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "ENG102",
+        "ENG105"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ENG"
+    ],
+    "description": "4 credits. Provides knowledge of electronic circuits from passive to active devices, using simulation and hands-on PCB projects."
+  },
+  "ENG209": {
+    "name": "Signals, Systems, and Control",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "ENG"
+    ],
+    "description": "4 credits. Teaches mathematical modeling and analysis of signals and systems, including transforms, stability, and control using tools like MATLAB."
+  },
+  "ENG210": {
+    "name": "Fundamentals of Data Communications",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "ENG"
+    ],
+    "description": "4 credits. Introduces data transmission principles from physical links to networking, covering modulation, protocols, and IoT communication methods."
+  },
+  "ENG301": {
+    "name": "Computer Vision",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "ENG"
+    ],
+    "description": "4 credits. Covers fundamental computer vision concepts like image formation, feature extraction, and motion estimation applied to practical projects."
+  },
+  "ENG308": {
+    "name": "Real-time Embedded DSP Laboratory",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "ENG"
+    ],
+    "description": "4 credits. Focuses on designing and implementing real-time digital signal processing algorithms in embedded systems, exploring trade- offs in signal quality and complexity."
+  },
+  "ENG309": {
+    "name": "Industrial Design",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "ENG207"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ENG"
+    ],
+    "description": "4 credits. Explores industrial design principles and creative processes for developing products and engineering systems within real-world constraints."
+  },
+  "ENG310": {
+    "name": "Performance Evaluation in Built Environment",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "ENG"
+    ],
+    "description": "4 credits. Examines multidisciplinary approaches to evaluating built environment performance using sensors, data analysis, and social surveys."
+  },
+  "ENG311": {
+    "name": "Project Management",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "ENG201"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "ENG"
+    ],
+    "description": "4 credits. Teaches project management principles and practices, focusing on teamwork, systems thinking, and fit-for-purpose methodologies."
+  },
+  "ENG318": {
+    "name": "Embedded System",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "ENG"
+    ],
+    "description": "4 credits. Adopting a bottom-up approach, this course guides students from foundational hardware and software concepts to real-time system design methodologies, culminating in a hands-on project where they design, implement, and test an interactive real-world system."
+  },
+  "ENG398": {
+    "name": "Engineering - Internship Company",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "ENG"
+    ],
+    "description": "4 credits. Provides internship experience in an engineering company to apply academic knowledge in a professional setting."
+  },
+  "HIS102": {
+    "name": "Atlantic World",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Explores early modern globalization following the Columbian encounter, focusing on interactions among Europe, Africa, and the Americas."
+  },
+  "HIS103": {
+    "name": "Modern Southeast Asia",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Cross-listed with VS. Surveys Southeast Asian history from early times to the late twentieth century, emphasizing colonialism, nationalism, and regional diversity."
+  },
+  "HIS104": {
+    "name": "Modern East Asia",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Cross-listed with VS. Examines East Asian history from 1600 to the present, with emphasis on political and social transformations in the nineteenth and twentieth centuries."
+  },
+  "HIS105": {
+    "name": "History of the World",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Offers a global survey of major historical developments across regions and eras."
+  },
+  "HIS106": {
+    "name": "Modern Europe",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Surveys European history with an emphasis on political, social, and cultural change in the modern period."
+  },
+  "HIS108": {
+    "name": "U.S. in the World",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Examines the evolution of U.S. foreign policy and America�s global role in the twentieth century."
+  },
+  "HIS150": {
+    "name": "Exploring the Past",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Introduces historical thinking, historical narratives, and the analysis of primary and secondary sources."
+  },
+  "HIS200": {
+    "name": "Hands-On History",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "HIS150"
+      ]
+    ],
+    "note": "HIS150 or instructor permission",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Introduces students to historical research methods through archival work, oral history, and digital history."
+  },
+  "HIS203": {
+    "name": "History of International Relations Theory",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "One 100-level HIS course or instructor permission",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Cross-listed with SOCI; Tag: BPS. Introduces major international relations theories in their historical contexts from early modern thought to the present."
+  },
+  "HIS204": {
+    "name": "History of ASEAN",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "One 100-level HIS course or instructor permission",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Cross-listed with VS, SOCI. Examines the origins, evolution, and contemporary challenges of ASEAN within Southeast Asian regional history."
+  },
+  "HIS206": {
+    "name": "Economy and Ecology in Chinese History",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "One 100- level HIS course",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Explores long-term interactions between economic systems and environmental change in Chinese history."
+  },
+  "HIS207": {
+    "name": "Global Cold War",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "One 100-level HIS course",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Analyzes the Cold War as a global phenomenon with attention to ideology, decolonization, and regional conflicts."
+  },
+  "HIS210": {
+    "name": "History of Capitalism and the Corporation",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "CORE101 or instructor permission",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Cross-listed with ECON, SOCI; Tag: BPS. Examines the historical development of capitalism and corporate forms through interdisciplinary perspectives."
+  },
+  "HIS212": {
+    "name": "History of Religion and Human Rights",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "CORE101 or instructor permission",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Cross-listed with SOCI. Explores the historical relationship between world religions and human rights discourses."
+  },
+  "HIS215": {
+    "name": "Atlantic Revolution: Society, Theory, and Praxis",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "CORE101 or instructor permission",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Cross-listed with SOCI. Surveys revolutionary movements in the Atlantic world and their social and ideological foundations."
+  },
+  "HIS216": {
+    "name": "History for the Future: New Methods, Platforms, and Technologies",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Introduces innovative historical methods and digital platforms through lectures and project-based learning."
+  },
+  "HIS301": {
+    "name": "History of International Communism",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "One 200- level HIS, SOCI, or VS course",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Cross-listed with SOCI, VS. Examines global communism through comparative historical perspectives."
+  },
+  "HIS302": {
+    "name": "Researching and Writing Vietnamese Diplomatic History",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "One 200-level HIS or VS course",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Cross-listed with VS; Tag: BPS. Focuses on Vietnamese diplomatic history using primary documents and oral histories."
+  },
+  "HIS304": {
+    "name": "Asian Borderlands",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "One 200-level HIS or SOCI course",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Cross-listed with SOCI, VS. Explores borderlands in Asia as sites of cultural, political, and social interaction."
+  },
+  "HIS306": {
+    "name": "Race and Empire",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "One 200-level HIS, LIT, SOCI, AMS, or PSY course",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Cross-listed with SOCI. Examines the historical construction of race in imperial and postcolonial contexts."
+  },
+  "HIS307": {
+    "name": "History of the Republic of Vietnam",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "One 200-level HIS or VS course",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Cross-listed with VS. Examines the political, social, and international history of the Republic of Vietnam."
+  },
+  "HIS308": {
+    "name": "Historical Game Lab: Rivers and Exploration",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "One 200-level HIS or SOCI course",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Cross-listed with SOCI. Uses game design to explore historical change, causality, and human�environment relations."
+  },
+  "HIS309": {
+    "name": "Cults and Conspiracies, Renaissance to Present",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "One 200-level HIS, LIT, SOCI, AMS, or PSY course",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Cross-listed with SOCI. Explores the historical development of cults, occult movements, and conspiracy theories."
+  },
+  "HIS310": {
+    "name": "Independent Research Seminar. Cross-listed with VS",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "HIS200"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "HIS",
+      "VS"
+    ],
+    "description": "4 credits. Provides structured support for independent historical research projects."
+  },
+  "HIS311": {
+    "name": "Gender and Ethnicity in Modern China",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "One 200-level HIS or SOCI course",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Cross-listed with SOCI; Tag: GSS. Examines gender and ethnic identities in modern Chinese history using interdisciplinary approaches."
+  },
+  "HIS312": {
+    "name": "Thinking and Writing about the Environment",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "One 200-level HIS, SOCI, or LIT course",
+    "programs": [
+      "HIS"
+    ],
+    "description": "4 credits. Cross-listed with SOCI. Explores topics related to environmental history and environmental communication."
+  },
+  "IS101": {
+    "name": "Introductory Biology",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "IS"
+    ],
+    "description": "4 credits. Introduces the fundamental concepts and principles common to all living organisms and their interaction with the environment through integrated labs and analysis of real datasets."
+  },
+  "IS105": {
+    "name": "General Chemistry",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "IS"
+    ],
+    "description": "4 credits. Covers key chemistry concepts, such as stoichiometry, chemical reactions, thermodynamics, kinetics, and chemical bonding."
+  },
+  "IS107": {
+    "name": "Sustainable Development: Science and Industries",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "IS"
+    ],
+    "description": "4 credits. Provides the basic concepts of Sustainability Science and explores the physical processes causing pollution in key industries and efforts to make them greener."
+  },
+  "IS109": {
+    "name": "Humans in the Biosphere",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "IS"
+    ],
+    "description": "4 credits. Cross-listed with HIS, SOCI. Explores how humans have construed their role on Earth and how this has influenced our interactions with the rest of the biosphere throughout history."
+  },
+  "IS110": {
+    "name": "Introductory Physics",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "IS"
+    ],
+    "description": "4 credits."
+  },
+  "IS203": {
+    "name": "Principles of Neuroscience",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "IS101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "IS"
+    ],
+    "description": "4 credits. Cross-listed with PSY. Provides an in-depth analysis of how neurobiological factors influence behavior, thought, and emotion, covering topics like learning, sleep, and sensory processing."
+  },
+  "IS205": {
+    "name": "Organic Chemistry",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "IS105"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "IS"
+    ],
+    "description": "4 credits. Provides a study of the fundamental rules and main types of organic materials, exploring their structures, properties, and real-world applications."
+  },
+  "IS209": {
+    "name": "Materials that make our world",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "IS"
+    ],
+    "description": "4 credits. Examines important materials throughout history, their structure, production, properties, and the cultural and economic stories behind them."
+  },
+  "IS211": {
+    "name": "Organismal Diversity and Evolution",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "IS101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "IS"
+    ],
+    "description": "4 credits. Surveys the diversity of organisms on Earth and the evolutionary processes that generate and maintain their diversity, focusing on plants and animals."
+  },
+  "IS212": {
+    "name": "Cell Biology",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "IS101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "IS"
+    ],
+    "description": "4 credits. Focuses on eukaryotic cell structure and function, covering topics like membrane composition, cellular energetics, the cytoskeleton, and the cell cycle."
+  },
+  "IS214": {
+    "name": "General Chemistry Laboratory",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "IS105"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "IS"
+    ],
+    "description": "4 credits. Focuses on fundamental techniques of general chemistry, from lab safety and basic operations to gravimetric and volumetric analysis."
+  },
+  "IS215": {
+    "name": "Urban Ecology",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "IS101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "IS"
+    ],
+    "description": "4 credits. An interdisciplinary course examining cities as ecological systems, with emphasis on organismal interactions, environmental processes, urban infrastructure, and field- and data-based analysis of urban ecosystems."
+  },
+  "IS216": {
+    "name": "Biometry",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "MATH105"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "IS"
+    ],
+    "description": "4 credits. Cross-listed with MATH. Applies probability, statistics, and mathematical modeling to biological and medical sciences, with a focus on problem-solving and experimental design using the R programming language."
+  },
+  "IS303": {
+    "name": "Advanced Organic Chemistry",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "IS205"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "IS"
+    ],
+    "description": "4 credits. Delves deep into the theories and practices of organic chemistry, exploring a broader range of reactions and analytical methods like NMR and IR spectroscopy."
+  },
+  "IS306": {
+    "name": "Human Physiology",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "IS101",
+        "IS212",
+        "IS203"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "IS"
+    ],
+    "description": "4 credits. Studies human function at the cell, organ, tissue, and system levels, covering topics like homeostasis and the physiology of major organ systems."
+  },
+  "IS308": {
+    "name": "Human Genetics and Genomics",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "IS101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "IS"
+    ],
+    "description": "4 credits. Introduces essential topics in human genetics and genomics, focusing on techniques to identify the genetic basis of human diseases and analyze genomic variation."
+  },
+  "IS313": {
+    "name": "Life Cycle Assessment",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "IS107"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "IS"
+    ],
+    "description": "4 credits. Teaches the key steps of performing a Life Cycle Assessment (LCA) to evaluate the environmental impacts of a product throughout its life cycle."
+  },
+  "IS317": {
+    "name": "Physical Chemistry",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "IS105"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "IS"
+    ],
+    "description": "4 credits. Examines the principles of physical chemistry with an emphasis on the investigation and behavior of macromolecules and biological systems."
+  },
+  "IS316": {
+    "name": "Biochemistry",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "IS105"
+      ],
+      [
+        "IS205"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "IS"
+    ],
+    "description": "4 credits. Delves into the principles of biochemistry to understand life processes, including the chemistry of biomolecules, metabolic pathways, and macromolecular biosynthesis."
+  },
+  "IS315": {
+    "name": "Introduction to Molecular Simulation",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "IS"
+    ],
+    "description": "4 credits. Introduces computational methods like molecular dynamics and Monte Carlo simulations to understand and predict the properties of molecular systems."
+  },
+  "IS320": {
+    "name": "Mathematical Modeling for Biology and Health",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "IIS101",
+        "MATH105"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "IS"
+    ],
+    "description": "4 credits. Introduces mathematical modeling of biological and health systems using RStudio to explore dynamics, parameters, uncertainty, and model-data alignment."
+  },
+  "LIT108": {
+    "name": "Introduction to Literary Studies",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Introduces literary analysis through texts centered on a common theme, focusing on style, intertextuality, and critical value."
+  },
+  "LIT105": {
+    "name": "Introduction to Gender & Sexuality Studies",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Tag: GSS. Introduces foundations of Literary Studies and core concepts in Gender and Sexuality Studies by focusing on storytelling as a critical methodology."
+  },
+  "LIT201": {
+    "name": "Critical Methods to Literary Studies",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Examines major movements in literary criticism and how to apply literary theory to understand texts, culture, and society."
+  },
+  "LIT204": {
+    "name": "Identity, Community, Memory in Vietnamese Diasporic Literature",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Examines issues of family, identity, memory, and trauma in the global literature of the Vietnamese diaspora from the colonial period to the present."
+  },
+  "LIT205": {
+    "name": "History of American Short Story (1800s-Present)",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "LIT201"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Explores the history and development of the American short story from the 1800s to the present day."
+  },
+  "LIT206": {
+    "name": "Women and Gender Studies: Women in Vietnam War Literature",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Examines women�s relationships and various roles within the American-Vietnam War through literature and film."
+  },
+  "LIT207": {
+    "name": "Global Environmental Literature",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Examines how literature reflects the natural world and how these representations differ across cultures and geographies."
+  },
+  "LIT208": {
+    "name": "American Modernism",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Introduces modern American literature written between the two World Wars, focusing on its defining traits, aesthetic, and socio-historical contexts."
+  },
+  "LIT209": {
+    "name": "Epic Narratives",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Focuses on the genre of epic literature from its earliest origins into the early modern era, exploring the construction of literary heroes and their cultural roles."
+  },
+  "LIT210": {
+    "name": "Queer Theory",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "LIT201",
+        "SOCI101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Cross-listed with SOCI. Explores the emerging field of queer theory and queer literature, examining the definitions of sexuality, gender roles, and identity politics."
+  },
+  "LIT212": {
+    "name": "Literature and the Mind",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "PSYCH101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Cross-listed with PSY. Explores the relationships between literature and cognition, using literary works as case studies for concepts like theory of mind and memory."
+  },
+  "LIT213": {
+    "name": "Myths and Origin Stories",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Examines the myths, folklore, and origin stories that underpin world literature and culture, establishing a critical vocabulary of intertextuality."
+  },
+  "LIT298": {
+    "name": "Independent Study",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. An independent study course subject to approval."
+  },
+  "LIT299": {
+    "name": "Introduction to Creative Writing",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Introduces the practices of creative writing, reading, and collaborative workshopping across poetry, fiction, non-fiction, and hybrid texts."
+  },
+  "LIT301": {
+    "name": "Comedy, Ancient and Modern",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Examines classical, pre-modern, and modern forms of comedy from a range of cultures and genres."
+  },
+  "LIT303": {
+    "name": "Film, Fiction and the Making of Modern Vietnam",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "One 200-level course",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Cross-listed with ARTS, VS. Examines film and short fiction as vehicles for the production of Vietnamese cultural identities throughout its modern history."
+  },
+  "LIT305": {
+    "name": "Pacific Voyages in Film and Literature",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "One 200-level LIT course",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Cross-listed with ARTS. Examines the rise, features, and influences of the Pacific travel narrative genre from the 18th century to the present in texts and films."
+  },
+  "LIT307": {
+    "name": "Transatlantic Fashions",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "One 200-level LIT course",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Examines the rise of the modern fashion system through key French, British, and American literary texts from the 19th-century to the present."
+  },
+  "LIT308": {
+    "name": "American Drama",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "One 200- level LIT course",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Introduces the modern and contemporary American stage since 1900, covering canonical and underrepresented playwrights."
+  },
+  "LIT309": {
+    "name": "Consumption, Modernity, and Global Ideas of Queerness",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "LIT201"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Analyzes the commodification of queer identity and its radical potential through a global selection of cultural products and current theories."
+  },
+  "LIT310": {
+    "name": "Literary Translation",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "One 200-level LIT course",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Focuses on the practice and theory of literary translation from Vietnamese into English, covering pragmatics, aesthetics, and career aspects."
+  },
+  "LIT311": {
+    "name": "Contemporary Women Writers of the Southeast Asian Diaspora",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "LIT201"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Tag: GSS. Examines the work of 21st-century women writers from the Southeast Asian diaspora, focusing on gender, identity, and history."
+  },
+  "LIT312": {
+    "name": "Contemporary Poetry",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "LIT201"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Introduces contemporary poetry post-1975, exploring what poems �do� and analyzing key poetic elements within their sociopolitical contexts."
+  },
+  "LIT313": {
+    "name": "Gender, Violence and the Law",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "HIST150"
+      ]
+    ],
+    "note": "One 200-level LIT or HIS course",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Cross-listed with HIS. Critically examines the role of violence in the construction of gender identity before the 19th century through literary and historical texts."
+  },
+  "LIT314": {
+    "name": "Advanced Critical Methods",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "LIT201"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. Cross-listed with SOCI. Explores contemporary literary theory and critical concepts, allowing students to fashion their own critical vocabularies for interpretation."
+  },
+  "LIT398": {
+    "name": "Independent Study",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "LIT"
+    ],
+    "description": "4 credits. An independent study course subject to approval. LIT401/402. Capstone I and II. 8 credits total. A one-year-long research project to be completed in the last year of study."
+  },
+  "MATH101": {
+    "name": "Calculus",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "MATH"
+    ],
+    "description": "4 credits. Surveys functions, limits, derivatives, and integrals to solve real- world problems in science and engineering."
+  },
+  "MATH102": {
+    "name": "Ideas of Mathematics",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "MATH"
+    ],
+    "description": "4 credits. Explores fundamental ideas in modern mathematics, including logic, set theory, infinity, number theory, and combinatorics."
+  },
+  "MATH103": {
+    "name": "Linear Algebra",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "MATH"
+    ],
+    "description": "4 credits. Covers vectors, matrices, systems of linear equations, eigenvalues, and eigenvectors, with applications in data mining and business analysis."
+  },
+  "MATH104": {
+    "name": "Multivariable Calculus",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "MATH101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "MATH"
+    ],
+    "description": "4 credits. Extends calculus to higher dimensions, covering partial derivatives, multiple integrals, and vector calculus."
+  },
+  "MATH105": {
+    "name": "Introduction to Statistics",
+    "credits": 4,
+    "cat": "QUEST",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "MATH"
+    ],
+    "description": "4 credits. Cross-listed with ECON. Provides basic statistics concepts and practical Python coding skills for data visualization, description, and hypothesis testing."
+  },
+  "MATH201": {
+    "name": "Differential Equations",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "MATH101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "MATH"
+    ],
+    "description": "4 credits. Introduces ordinary differential equations (ODEs) and their use in modeling real-life problems in science and engineering."
+  },
+  "MATH202": {
+    "name": "Discrete Mathematics",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "One 100-level MATH course",
+    "programs": [
+      "MATH"
+    ],
+    "description": "4 credits. Cross-listed with CS. Provides basic knowledge of combinatorics and graph theory, along with methods of mathematical reasoning and formal proof writing."
+  },
+  "MATH204": {
+    "name": "Introduction to Quantitative Finance",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "MATH105"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "MATH"
+    ],
+    "description": "4 credits. Cross-listed with ECON. Focuses on building personal finance plans, pricing financial products, and using risk management tools through case studies."
+  },
+  "MATH205": {
+    "name": "Probability",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "MATH101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "MATH"
+    ],
+    "description": "4 credits. Introduces probability theory covering random variables, common distributions, and limit theorems for inferential statistics."
+  },
+  "MATH301": {
+    "name": "Optimization",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "MATH101"
+      ],
+      [
+        "MATH103"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "MATH"
+    ],
+    "description": "4 credits. Cross-listed with CS. Explores the principles and techniques of optimization for solving problems in computer science, economics, science, and engineering."
+  },
+  "MATH302": {
+    "name": "Abstract Algebra",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "MATH103"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "MATH"
+    ],
+    "description": "4 credits. Provides a foundation in group theory and fundamental theorems."
+  },
+  "MATH303": {
+    "name": "Operations Research",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "MATH103"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "MATH"
+    ],
+    "description": "4 credits. Teaches the optimization of real-world problems modeled by linear functions, with diverse applications."
+  },
+  "MATH304": {
+    "name": "Advanced Quantitative Finance",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "MATH204"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "MATH"
+    ],
+    "description": "4 credits. Cross-listed with ECON. Builds on introductory quantitative finance for further applications."
+  },
+  "MATH305": {
+    "name": "Stochastic Calculus",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "MATH205"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "MATH"
+    ],
+    "description": "4 credits. Cross-listed with ECON. Focuses on the modeling of random phenomena with stochastic processes for applications in business prediction and finance."
+  },
+  "MATH307": {
+    "name": "Real Analysis",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "MATH101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "MATH"
+    ],
+    "description": "4 credits. Studies real numbers, sequences, series, topology, limits, continuity, and integrals using formal mathematical proofs."
+  },
+  "MATH308": {
+    "name": "Statistical Learning",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "MATH101"
+      ],
+      [
+        "MATH103"
+      ],
+      [
+        "MATH205"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "MATH"
+    ],
+    "description": "4 credits. Cross-listed with CS. Builds a foundation in statistical learning theory, from classical statistics to machine learning algorithms."
+  },
+  "MATH310": {
+    "name": "Mathematical Statistics",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "MATH104"
+      ],
+      [
+        "MATH205"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "MATH"
+    ],
+    "description": "4 credits. Delves into statistics, covering estimation, inference, and regression built on probability."
+  },
+  "MATH311": {
+    "name": "Research and Writing Seminar",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [],
+    "note": "One 300-level MATH course",
+    "programs": [
+      "MATH"
+    ],
+    "description": "4 credits. Students engage with faculty-presented research problems to synthesize and effectively communicate complex mathematical ideas."
+  },
+  "MATH312": {
+    "name": "Topology and Measure Theory",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "MATH307"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "MATH"
+    ],
+    "description": "4 credits. Introduces the fundamental concepts of topology and measure theory and their applications in modern analysis."
+  },
+  "MATH313": {
+    "name": "Numerical Analysis",
+    "credits": 4,
+    "cat": "STEM",
+    "prereqs": [
+      [
+        "MATH103"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "MATH"
+    ],
+    "description": "4 credits. Explores computational mathematics for solving complex problems through error analysis, convergence, and interpolation."
+  },
+  "PSY101": {
+    "name": "Introduction to Psychology",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "PSY"
+    ],
+    "description": "4 credits. Introduces the scientific study of behavior and mental processes, covering major theoretical perspectives and research methodologies."
+  },
+  "PSY204": {
+    "name": "Personality Psychology",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "PSY101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "PSY"
+    ],
+    "description": "4 credits. Introduces major theories of personality to provide an in-depth understanding of human nature, adaptive and nonadaptive behaviors."
+  },
+  "PSY205": {
+    "name": "Abnormal Psychology",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "PSY101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "PSY"
+    ],
+    "description": "4 credits. Introduces different forms of psychological distress and disorders across the lifespan, examining concepts, classification, and treatment approaches."
+  },
+  "PSY207": {
+    "name": "Organizational Psychology",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "PSY101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "PSY"
+    ],
+    "description": "4 credits. Explores individual behavior and group dynamics in organizational settings, covering topics like motivation, teamwork, decision-making, and leadership."
+  },
+  "PSY209": {
+    "name": "Art & Science of Well-being",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "PSY101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "PSY"
+    ],
+    "description": "4 credits. Examines the fundamentals of happiness and wellbeing, teaching evidence-based practical skills to boost positive emotions and enable flourishing."
+  },
+  "PSY213": {
+    "name": "Cognitive Neuroscience",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "PSY101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "PSY"
+    ],
+    "description": "4 credits. Cross-listed with IS. Explores the neural mechanisms underlying mental processes such as perception, memory, thinking, problem-solving, and decision-making, integrating insights from neuroscience, artificial intelligence, and behavioral studies."
+  },
+  "PSY214": {
+    "name": "Family Psychology",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "PSY101"
+      ],
+      [
+        "PSY204"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "PSY"
+    ],
+    "description": "4 credits. Introduces the characteristics of families and family types, family dynamics, and the basics of couple relationships."
+  },
+  "PSY216": {
+    "name": "Applied Research Methods in Psychology",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "PSY101"
+      ],
+      [
+        "SOCI105"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "PSY"
+    ],
+    "description": "4 credits. Introduces the principles and practices of psychological research across quantitative and qualitative approaches, with hands-on experience designing and conducting experiments, analyzing data, and preparing laboratory and project reports."
+  },
+  "PSY218": {
+    "name": "Social & Developmental Psychology",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "PSY101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "PSY"
+    ],
+    "description": "4 credits. This course introduces the fields of social and developmental psychology, examining how social contexts and developmental processes interact to shape human thought, emotion, and behavior across the lifespan."
+  },
+  "PSY220": {
+    "name": "Psychology Research Practicum I",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "PSY101"
+      ],
+      [
+        "SOCI105"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "PSY"
+    ],
+    "description": "4 credits. Provides an introductory supervised research experience in which students contribute to faculty-led psychological research projects while developing foundational research skills and an understanding of the practices, ethics, and culture of psychological science. The course is letter-graded and may be taken twice for credit."
+  },
+  "PSY233": {
+    "name": "Educational Psychology",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "SOCI105"
+      ],
+      [
+        "PSY101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "PSY"
+    ],
+    "description": "4 credits. Cross-listed with SOCI. Explores the psychological principles underlying learning, development, and motivation within diverse social, cultural, and educational settings."
+  },
+  "PSY302": {
+    "name": "Foundations of Clinical and Counseling Practice",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "PSY101",
+        "PSY203",
+        "PSY204",
+        "PSY205",
+        "PSY301",
+        "PSY218"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "PSY"
+    ],
+    "description": "4 credits. Introduces the theory and practice of counseling psychology, with a focus on developing foundational skills in interviewing, assessment, and intervention, and on ethical and cultural considerations in the counselor-client relationship."
+  },
+  "PSY307": {
+    "name": "Cognitive Behavioral Therapy",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "PSY302"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "PSY"
+    ],
+    "description": "4 credits. Provides an evidence-based theory to understand human nature and teaches practical applications for assessment and treatment planning."
+  },
+  "PSY308": {
+    "name": "Person-Centered Counseling",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "PSY101"
+      ],
+      [
+        "PSY302"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "PSY"
+    ],
+    "description": "4 credits. Focuses on the application of theoretical principles in individual counseling, teaching basic interviewing, assessment, and core counseling skills."
+  },
+  "PSY309": {
+    "name": "Health Psychology",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "PSY101"
+      ],
+      [
+        "SOCI105"
+      ],
+      [
+        "PSY203",
+        "PSY203",
+        "PSY218"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "PSY"
+    ],
+    "description": "4 credits. Provides a broad overview of how psychology is applied to health, including health promotion, causes of ill-health, and strategies for improving health."
+  },
+  "PSY310": {
+    "name": "Environmental Psychology",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "PSY101"
+      ],
+      [
+        "SOCI105"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "PSY"
+    ],
+    "description": "4 credits. Investigates the dynamic interplay between individuals and their physical surroundings, with special attention to Vietnam�s cultural and environmental landscape."
+  },
+  "PSY311": {
+    "name": "Multicultural Psychology",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "PSY101"
+      ],
+      [
+        "PSY302"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "PSY"
+    ],
+    "description": "4 credits. Immerses students in the study of multicultural psychology, exploring cultural identity development, social justice, and advocacy."
+  },
+  "PSY313": {
+    "name": "Applied Behavior Analysis for Early Childhood Development",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "PSY101"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "PSY"
+    ],
+    "description": "4 credits. Offers foundational knowledge in applied behavior analysis for delivering early intervention services to children with ASD and related delays."
+  },
+  "PSY316": {
+    "name": "Psychophysiology",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "PSY101"
+      ],
+      [
+        "SOCI105"
+      ],
+      [
+        "PSY216"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "PSY"
+    ],
+    "description": "4 credits. Examines the dynamic relationships between psychological processes and the body's physiological systems, developing practical skills in measuring biobehavioral processes including EEG, ECG, EMG, and electrodermal activity."
+  },
+  "PSY317": {
+    "name": "Psychology Research Practicum II",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "PSY216"
+      ]
+    ],
+    "note": "At least one 200-level Psychology course; and at least one 200-level methods course: PSY216 Applied Research Methods in Psychology or an equivalent in another major (e.g., Economics)",
+    "programs": [
+      "PSY"
+    ],
+    "description": "4 credits. Provides an advanced supervised research experience in which students make independent scholarly contributions to faculty-led psychological research projects while producing a substantive academic research output. The course is letter-graded and may be taken twice for credit."
+  },
+  "SOCI102": {
+    "name": "Social Inquiry",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Introduces the questions and topics at the heart of the social sciences, exploring human nature, society, and specific themes like identity, politics, and inequality."
+  },
+  "SOCI105": {
+    "name": "Social Science Research Methods",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Cross-listed with Psychology. Engages students with quantitative and qualitative research methods and statistical approaches specific to the social sciences."
+  },
+  "SOCI202": {
+    "name": "Digital Anthropology",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Cross-listed with AMS; Tag: STS. Explores how internet communities are redefining what it means to be human, introducing anthropological research methods with an emphasis on new media."
+  },
+  "SOCI211": {
+    "name": "Introduction to Science, Technology, and Society",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Tag: STS; BPS. Introduces the academic discipline of STS, examining how scientific knowledge and technologies are developed, and their complex relationship with societies."
+  },
+  "SOCI214": {
+    "name": "Introduction to Political Science",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Tag: BPS. Introduces the academic discipline of political science, covering its history, important political theories, government affairs, and international relations."
+  },
+  "SOCI215": {
+    "name": "Theories of Culture",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "SOCI102"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Examines the genealogy of social theory in the study of culture and society, with an emphasis on anthropology and ethnography."
+  },
+  "SOCI216": {
+    "name": "Ethics and Moral Philosophy",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Cross-listed with LIT; Tag: BPS. Explores ethics as a system of moral principles and their crucial role in becoming moral citizens within contemporary Vietnamese and global contexts."
+  },
+  "SOCI217": {
+    "name": "The Anthropology of Social Movements",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "SOCI102"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Examines what it means to research �social movements� anthropologically, theorizing power, social change, and ethnography as a method."
+  },
+  "SOCI218": {
+    "name": "Disability and Culture",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "SOCI102"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Tag: GSS. Focuses on social understandings of disability and its relationship to categories of sex/sexuality, gender, and identity."
+  },
+  "SOCI219": {
+    "name": "Love and Sex",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Cross-listed with PSY; Tag: GSS. Examines the phenomena of love and sex from interdisciplinary social science perspectives in a global context."
+  },
+  "SOCI221": {
+    "name": "Introduction to International Relations",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Introduces the concepts, theories, and processes of international relations, including competing theoretical paradigms like realism and liberalism."
+  },
+  "SOCI222": {
+    "name": "Quantitative Social Science",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "MATH105",
+        "ECON102",
+        "SOCI105"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Cross-listed with PSY. Extends statistical foundations to engage with social and psychological theory and practice through quantitative models."
+  },
+  "SOCI223": {
+    "name": "Ethnographic Research Methods",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "SOCI102"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Introduces ethnography as both an epistemological method and a kind of writing, teaching the history of and debates on ethnographic knowledge-making."
+  },
+  "SOCI303": {
+    "name": "Ethnographic Film: History, Theory, and Practice",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "ARTS104"
+      ],
+      [
+        "SOCI223"
+      ]
+    ],
+    "note": "two 200-level courses in ARTS or SOCI or both",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Cross-listed with AMS. Analyzes the ethnographic film genre, from its historical emergence to its methodological innovations and theoretical contributions."
+  },
+  "SOCI305": {
+    "name": "Language, Culture, and Thought",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Cross-listed with PSY. Explores the complex intersection of language, culture, and thought through an introduction to sociolinguistics and linguistic anthropology."
+  },
+  "SOCI308": {
+    "name": "Technology, Innovation, and Military Conflict",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Tag: STS; BPS. Examines the role of technology and innovation in the development and conduct of military conflict, from historical narratives to 21st-century technologies."
+  },
+  "SOCI309": {
+    "name": "The Anthropology of Sex",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "SOCI102"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Tag: GSS. Analyzes the various aspects of sex from the perspective of sociocultural and linguistic anthropology."
+  },
+  "SOCI310": {
+    "name": "The Anthropology of Law",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Investigates law from an anthropological perspective, asking what law is in different cultures and to what extent modern law is a culture in itself."
+  },
+  "SOCI314": {
+    "name": "Governance of Technologies",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Tag: BPS; STS. Explores how society seeks to control, steer, and manage technology and technological change, introducing critical actors and concepts of governance."
+  },
+  "SOCI315": {
+    "name": "Media Effects",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Tag: BPS. Introduces historical and contemporary theory and research on mass media effects and examines how to assess their impact on diverse audiences."
+  },
+  "SOCI317": {
+    "name": "Culture and Society of Postwar Japan",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [
+      [
+        "SOCI102",
+        "HIS104"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Tag: EAS. Covers fundamental concepts of documentary filmmaking, including shooting, editing, and storytelling."
+  },
+  "SOCI319": {
+    "name": "Communication and Social Change",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Tag: BPS. Explores the intersection of communication, deliberation, and social change within the context of international development."
+  },
+  "SOCI320": {
+    "name": "Risk and Risk Governance in Asia",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Tag: EAS, BPS, STS. Delves into the concepts of risk, crisis, and governance, applying theoretical frameworks to practical case studies on existing risks in Asia."
+  },
+  "SOCI321": {
+    "name": "Geopolitics and Vietnam’s Strategy",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [],
+    "note": "see recommended courses in catalog",
+    "programs": [
+      "SOCI"
+    ],
+    "description": ""
+  },
+  "SOCI322": {
+    "name": "Modeling Social Behavior",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. Cross-listed with ECON, PSY; Tag: BPS. Explores the principles and practice of using agent-based modeling to simulate and understand the emergence of complex social phenomena."
+  },
+  "SOCI398": {
+    "name": "Independent Study",
+    "credits": 4,
+    "cat": "E2",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "SOCI"
+    ],
+    "description": "4 credits. An independent study course subject to approval. SOCI401/402. Capstone I and II. 8 credits total. A one-year-long research project to be completed in the last year of study."
+  },
+  "VS104": {
+    "name": "Introduction to Comparative Politics: Bringing in Vietnam",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "VS"
+    ],
+    "description": "4 credits. Provides a foundation in comparative politics, exploring key themes and theories with a focus on Vietnam from a comparative perspective."
+  },
+  "VS106": {
+    "name": "Cultural and Intellectual Foundation of Vietnamese Literary Chinese I",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "VS"
+    ],
+    "description": "4 credits. Cross-listed with LIT; Tag: EAS. Introduces students to reading and interpreting works composed in Vietnamese literary Chinese by premodern Vietnamese figures."
+  },
+  "VS110": {
+    "name": "Going Hand in Hand: Politics and Economic Development in Contemporary Vietnam",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "MVCS or a 100-level VS course",
+    "programs": [
+      "VS"
+    ],
+    "description": ""
+  },
+  "VS114": {
+    "name": "Introduction to Champa and Khmer History",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "VS"
+    ],
+    "description": "4 credits. Introduces the histories of Champa and Cambodia, highlighting their interconnectedness with Vietnam."
+  },
+  "VS116": {
+    "name": "Digital Humanities in Vietnam Studies Contexts I",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "VS"
+    ],
+    "description": "4 credits. Equips students with Digital Humanities fundamentals and computational tools, applying them to research in the social sciences and humanities with a focus on Vietnam."
+  },
+  "VS203": {
+    "name": "The Challenge of Change: Civil Society and Social Movements in Vietnam",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "VS"
+    ],
+    "description": "4 credits. Cross-listed with SOCI. Explores theoretical and empirical research on social movements, with a particular focus on Vietnam�s unique context."
+  },
+  "VS204": {
+    "name": "The Legacy of the War in Retrospect I",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "VS"
+    ],
+    "description": "4 credits. Critically examines the American War in Vietnam and its lasting legacies from multiple perspectives."
+  },
+  "VS205": {
+    "name": "Theory & Method in Vietnam Studies",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "MVCS or a 100-level VS course",
+    "programs": [
+      "VS"
+    ],
+    "description": "4 credits. Focuses on Vietnam Studies as an inter-/trans-disciplinary field, building a theoretical foundation for understanding Vietnam�s transformations."
+  },
+  "VS206": {
+    "name": "Cultural and Intellectual Foundation of Vietnamese Literary Chinese II",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "VS"
+    ],
+    "description": "4 credits. Cross-listed with LIT; Tag: EAS. Explores the crucial role of Vietnamese Literary Chinese in shaping culture, ideology, and access to historical texts."
+  },
+  "VS208": {
+    "name": "Chinese Foreign Policy Making: Vietnam, the U.S., and Beyond",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "MVCS or a 100-level VS course",
+    "programs": [
+      "VS"
+    ],
+    "description": "4 credits. Tag: EAS. Provides a comprehensive understanding of Chinese foreign policy, with in-depth examination of policy towards Vietnam and the U.S."
+  },
+  "VS211": {
+    "name": "Secular Mindfulness: From Wartime Vietnam to the World, and Back to Postwar Developing Vietnam",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "MVCS or a 100-level VS course",
+    "programs": [
+      "VS"
+    ],
+    "description": ""
+  },
+  "VS214": {
+    "name": "Developing Vietnam",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "MVCS or a 100-level VS course",
+    "programs": [
+      "VS"
+    ],
+    "description": "4 credits. Cross-listed with HIS, SOCI. Examines Vietnam�s contemporary history, society, and culture post-1980s, focusing on development as a multifaceted force."
+  },
+  "VS215": {
+    "name": "Contending Theories of International Relations: A Comprehensive View of Vietnam and the World",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "One 100-level HIS or VS course",
+    "programs": [
+      "VS"
+    ],
+    "description": ""
+  },
+  "VS216": {
+    "name": "Applied Digital Humanities for Vietnam Studies",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "VS116"
+      ]
+    ],
+    "note": "",
+    "programs": [
+      "VS"
+    ],
+    "description": "4 credits. Guides students in applied research and team-based Digital Humanities projects related to Vietnam."
+  },
+  "VS220": {
+    "name": "Understanding International Political Economy: A Vietnamese Approach",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "VS"
+    ],
+    "description": "4 credits. Cross-listed with ECON; Tag: BPS. Builds a foundation in International Political Economy (IPE) from a Vietnamese perspective, examining global economic relations."
+  },
+  "VS223": {
+    "name": "Alternative Voices in Vietnam's History",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "CORE 102 and one 100-level course in the cross-listed majors/minors",
+    "programs": [
+      "VS"
+    ],
+    "description": "4 credits. Addresses historiographical challenges in elevating marginalized voices�including minority, colonial, postcolonial, diasporic, and women's histories�beyond official narratives."
+  },
+  "VS224": {
+    "name": "Premodern Vietnamese Buddhist Literature: Traditions, Genres, and Communities",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "VS"
+    ],
+    "description": "4 credits. Introduces premodern Vietnamese Buddhist literature from the L�-Tr?n period to the Nguy?n dynasty, examining how Buddhist writing shaped Vietnam�s literary, religious, and intellectual traditions through diverse texts, communities, and historical contexts."
+  },
+  "VS304": {
+    "name": "The Legacy of the War in Retrospect II",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "",
+    "programs": [
+      "VS"
+    ],
+    "description": "4 credits. Provides students with the opportunity to develop and share original research projects on various legacies of the American/Vietnam War."
+  },
+  "VS307": {
+    "name": "Transnational Buddhist Mindfulness: Vietnamese Buddhist Traditions and Global Contexts",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [
+      [
+        "VS211"
+      ]
+    ],
+    "note": "VS211 or an equivalent 200-level course in SOCI, HIS, PSY, or EAS with instructor approval",
+    "programs": [
+      "VS"
+    ],
+    "description": "Prerequisites: VS211."
+  },
+  "VS309": {
+    "name": "Minorities Matter: Southeast Asia's Ethnic, Religious, Political and Sexual Minorities",
+    "credits": 4,
+    "cat": "E1",
+    "prereqs": [],
+    "note": "one 200-level course in a cross-listed major/minor",
+    "programs": [
+      "VS"
+    ],
+    "description": ""
+  }
+}

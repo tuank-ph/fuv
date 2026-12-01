@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fulbright Course Planner</title>
+<link rel="icon" href="https://onestop.fulbright.edu.vn/favicon.ico">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Albert+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+@font-face{font-family:"HalyardDisplay";src:url("HalyardDisplayRegular.ttf") format("truetype");font-style:normal}
+@font-face{font-family:"HalyardDisplay";font-style:italic;src:url("HalyardDisplayRegular.ttf") format("truetype")}
+:root{--blue:#00196E;--blue-900:#000C3A;--blue-600:#2A3F8F;--blue-400:#6577B8;--blue-100:#E4E8F4;--gold:#FFAD1D;--gold-700:#7A4800;--gold-200:#FFDFA0;--gold-50:#FFF6E3;--sky:#CEECF6;--sky-600:#2B7F99;--stone:#E1E1DE;--stone-400:#B4B4AE;--stone-100:#F4F4F2;
+--bg:#fff;--card:#fff;--ink:var(--blue-900);--mute:#555B73;--line:var(--stone);--line2:var(--stone-400);--strip:var(--stone);--btn:var(--blue);--btn-ink:#fff;--btn-h:var(--gold);--btn-h-ink:var(--blue);--hi:var(--sky);--hi-ink:var(--blue);--field:#fff;--warn-bg:var(--gold-50);--warn-ink:var(--gold-700);--warn-line:var(--gold);--bad-bg:#FBE9E6;--bad-ink:#A4261C;--focus:var(--blue);
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box;border-radius:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "HalyardDisplay","Albert Sans",system-ui,sans-serif}
+header{--ink:var(--blue);--bg:#fff;--mute:#555B73;--line:var(--stone);--line2:var(--blue);--btn:var(--blue);--btn-ink:#fff;--btn-h:var(--gold);--btn-h-ink:var(--blue);--field:#fff;--focus:var(--blue);background:#fff;color:var(--blue);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding:14px 24px;border-bottom:2px solid var(--gold)}
+.logo{height:38px;width:auto;display:block}
+h1,h2,h3{font-family:"Garamond Premier Pro","EB Garamond",Garamond,Georgia,serif;font-weight:500;letter-spacing:.005em}
+h1{font-size:26px;line-height:1.1;margin:0;padding-left:20px;border-left:1px solid var(--stone-400)}
+h1 small{display:block;font:italic 400 13px "HalyardDisplay","Albert Sans",system-ui,sans-serif;color:var(--mute);margin-top:3px;letter-spacing:0}
+h2{font-size:24px;margin:0 0 12px}
+h3{font-size:18px;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+.tab,button.ghost,button.pri{font:inherit;font-size:14px;cursor:pointer;padding:8px 16px;border:1px solid transparent}
+.tab{background:none;color:var(--blue);border-bottom:3px solid transparent}
+.tab:hover{background:var(--hi)}
+.tab.on{font-weight:600;border-bottom-color:var(--gold)}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+button.ghost:hover{background:var(--ink);color:var(--bg)}
+button.pri{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+button.pri:hover{background:var(--btn-h);color:var(--btn-h-ink);border-color:var(--btn-h)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.sp{flex:1}
+main{padding:24px;max-width:1440px;margin:0 auto}
+.semester-tracker{display:grid;grid-template-columns:minmax(180px,1fr) minmax(220px,1.4fr) minmax(210px,1fr);gap:16px;align-items:center;margin-bottom:18px;padding:14px 16px;background:linear-gradient(90deg,rgba(255,255,255,.85) 0%,rgba(255,255,255,.80) 58%,rgba(255,255,255,.60) 100%),url("https://onestop.fulbright.edu.vn/sfsites/c/resource/OneStopResource/images/background-image.jpg") center 59%/cover no-repeat;border-left:4px solid var(--gold);border-top:1px solid var(--gold-200);border-right:1px solid var(--gold-200);border-bottom:1px solid var(--gold-200);min-height:118px}
+.tracker-term{font-family:"Garamond Premier Pro","EB Garamond",Garamond,Georgia,serif;font-size:20px;font-weight:600;color:var(--blue)}
+.tracker-week,.tracker-next{font-size:13px;color:var(--ink)}
+.tracker-week strong,.tracker-next strong{display:block;font-size:14px;margin-bottom:3px;color:var(--blue)}
+.tracker-progress{height:8px;background:rgba(0,25,110,.12);margin-top:8px;overflow:hidden}
+.tracker-progress i{display:block;height:100%;background:var(--gold);transition:width .25s ease}
+@media(max-width:700px){.semester-tracker{grid-template-columns:1fr;gap:8px}.tracker-progress{max-width:none}}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pill{padding:3px 10px;background:var(--hi);color:var(--hi-ink);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.pill.w{background:var(--warn-bg);color:var(--warn-ink);box-shadow:inset 0 0 0 1px var(--warn-line)}
+.board{display:flex;gap:14px;overflow-x:auto;align-items:stretch;padding-bottom:14px;margin-bottom:14px}
+.col{flex:0 0 266px;background:var(--card);border:1px solid var(--line);padding:0 12px 12px;min-height:160px}
+.col>h3{margin:0 -12px 10px;padding:10px 12px;background:var(--strip);color:var(--ink);font-size:19px;border-bottom:1px solid var(--line2)}
+.col>h3 .x{color:var(--mute)}
+.col.over{outline:2px dashed var(--gold);outline-offset:-2px;background:var(--hi)}
+.col.warn{border-color:var(--warn-line);box-shadow:inset 0 3px var(--warn-line)}
+.semester-slot{flex:0 0 266px;align-self:stretch;min-height:160px;padding:18px;border:1px dashed var(--line2);background:var(--card);color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-family:inherit;font-size:15px}
+.semester-slot strong{font-family:"Garamond Premier Pro","EB Garamond",Garamond,Georgia,serif;font-size:20px;font-weight:600;color:var(--blue)}
+.semester-slot:hover,.semester-slot:focus-visible{background:var(--hi);border-color:var(--blue-400);color:var(--ink)}
+.stat{font-size:13px;color:var(--mute);margin-bottom:8px}
+.stat b{color:var(--ink)}
+.msg{font-size:12px;color:var(--warn-ink);margin:0 0 6px;font-weight:500}
+.card{position:relative;max-height:var(--drag-card-height,500px);background:var(--card);border:1px solid var(--line);padding:8px 10px;margin-bottom:8px;cursor:grab}
+.card.warn{background:var(--warn-bg);border-color:var(--warn-line)}
+.card:hover,.card:focus-within{border-color:var(--blue-400)}
+.card.dragging{max-height:0;padding-top:0;padding-bottom:0;margin-bottom:0;border-width:0;opacity:0;overflow:hidden;pointer-events:none;cursor:grabbing}
+.card.drop-before{margin-top:var(--drop-space,64px)}
+.card.drop-after{margin-bottom:var(--drop-space,64px)}
+.col.drop-empty .plus{margin-top:var(--drop-space,64px)}
+.drag-preview{position:fixed;top:-10000px;left:-10000px;pointer-events:none;opacity:.96;box-shadow:0 8px 20px rgba(0,12,58,.2)}
+.card-drop{animation:course-drop .24s ease-out}
+@keyframes course-drop{from{opacity:.5;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.card .top{display:flex;justify-content:space-between;align-items:center}
+.card-actions{display:flex;align-items:center;gap:4px}
+.card .top .x{opacity:0;pointer-events:none}
+.card-description-toggle{display:grid;place-items:center;width:22px;height:22px;padding:2px;border:0;background:transparent;color:var(--mute);cursor:pointer;opacity:0;pointer-events:none}
+.card-description-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card:hover .top .x,.card:focus-within .top .x{opacity:1;pointer-events:auto}
+.card:hover .card-description-toggle,.card:focus-within .card-description-toggle{opacity:1;pointer-events:auto}
+.course-card-description{margin:6px 0 0;padding-top:6px;border-top:1px solid var(--line);font-size:12px;line-height:1.4;color:var(--mute)}
+.course-card-description>p{margin:0}
+.course-card-description[hidden]{display:none}
+@media (hover:none){.card .top .x,.card-description-toggle{opacity:1;pointer-events:auto}}
+.course-picker{position:fixed;margin:0;width:380px;max-width:calc(100vw - 24px);height:420px;max-height:calc(100vh - 24px);border:1px solid var(--line2);padding:0;background:var(--card);color:var(--ink);box-shadow:0 10px 28px rgba(0,12,58,.22)}
+.course-picker::backdrop{background:transparent}
+.course-picker-body{display:grid;grid-template-rows:auto auto auto auto minmax(0,1fr);gap:8px;padding:14px;height:100%;box-sizing:border-box}
+.course-picker-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.course-picker-header h2{margin:0;font-size:19px}
+.course-search-wrap{position:relative}
+.course-picker-search{width:100%;font:inherit;font-size:14px;padding:8px 34px 8px 10px;background:var(--field);color:var(--ink);border:1px solid var(--line2)}
+.course-search-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:24px;height:24px;border:0;background:transparent;color:var(--mute);font-size:16px;line-height:1;cursor:pointer}
+.course-search-clear:hover,.course-search-clear:focus-visible{color:var(--ink)}
+.course-picker-filters{display:flex;align-items:center;gap:5px;overflow-x:auto;padding-bottom:1px}
+.course-filter{border:1px solid var(--line2);background:var(--card);color:var(--mute);font:inherit;font-size:11px;line-height:1;padding:5px 7px;cursor:pointer;white-space:nowrap}
+.course-filter:hover,.course-filter:focus-visible{border-color:var(--blue-400);color:var(--ink)}
+.course-filter.on{background:var(--hi);border-color:var(--blue-400);color:var(--hi-ink);font-weight:600}
+.course-filter.on::after{content:' ×';margin-left:3px}
+.course-picker-list{overflow-y:auto;overscroll-behavior:contain;padding-right:4px;min-height:0}
+.course-picker-count{font-size:12px;color:var(--mute)}
+.course-pick-item{padding:5px 0;border-bottom:1px solid var(--line)}
+.course-pick-row{display:flex;align-items:center;gap:4px}
+.course-picker-list .pick{display:block;flex:1;min-width:0;width:auto;text-align:left;font:inherit;font-size:13px;padding:6px 8px;margin-bottom:0;background:var(--card);color:var(--ink);border:0;cursor:pointer}
+.course-picker-list .pick:hover,.course-picker-list .pick:focus-visible{background:var(--hi)}
+.course-result-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.course-more{flex:0 0 32px;width:32px;height:32px;display:grid;place-items:center;border:0;padding:0;background:none;color:var(--blue-600);cursor:pointer}
+.course-more svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s ease}
+.course-more[aria-expanded="false"] svg{transform:rotate(90deg)}
+.course-pick-details{padding:2px 8px 8px}
+.course-pick-details[hidden]{display:none}
+.course-result-tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}.course-result-tag{font-size:10px;line-height:1;padding:4px 5px;border:1px solid var(--line);background:var(--field);color:var(--mute)}
+.course-result-description{font-size:12px;line-height:1.4;color:var(--mute);margin:0}
+.course-picker-empty{color:var(--mute);font-size:13px;font-style:italic;margin:8px 0}
+@media(max-width:420px){.course-picker{width:calc(100vw - 24px)}}
+.nm{font-size:14px}
+.catalog-description{max-width:360px;min-width:260px;font-size:12px;line-height:1.4;color:var(--mute)}
+.w{font-size:12px;color:var(--warn-ink);margin:3px 0 0;font-weight:500}
+.x{border:0;background:none;color:var(--mute);font-size:18px;line-height:1;cursor:pointer;padding:0 4px}
+.x:hover{color:var(--ink)}
+.empty{color:var(--mute);font-size:13px;font-style:italic}
+.plus{width:100%;padding:9px;border:1px dashed var(--line2);background:transparent;color:var(--ink);font-family:inherit;font-size:22px;line-height:1;cursor:pointer}
+.plus:hover,.plus:focus-visible{background:var(--hi);border-color:var(--blue-400)}
+.program-list{display:grid;gap:8px;margin-top:12px}
+.program-entry{display:grid;grid-template-columns:minmax(100px,.5fr) minmax(0,1.5fr) 28px;gap:8px;align-items:center}
+.program-entry+.program-entry{padding-top:8px;border-top:1px solid var(--line)}
+.program-entry .x{justify-self:center}
+.program-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px;margin-top:14px}
+.program-card{border:1px solid var(--line);background:var(--card);padding:14px}
+.program-card h4{font:600 16px "Garamond Premier Pro","EB Garamond",Garamond,Georgia,serif;margin:0}
+.program-card-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.program-progress{font-size:12px;color:var(--mute);white-space:nowrap}
+.program-progress-track{height:6px;background:var(--stone-100);margin:8px 0 12px}
+.program-progress-track i{display:block;height:100%;background:var(--blue-600)}
+.program-requirements{display:grid;gap:8px}
+.program-requirement{font-size:12px}
+.program-requirement-head{display:flex;justify-content:space-between;gap:8px}
+.program-requirement-head strong{font-weight:500}
+.program-requirement-head span{white-space:nowrap;color:var(--mute)}
+.program-requirement small{display:block;color:var(--mute);line-height:1.35;margin-top:2px}
+.program-path{border-top:1px solid var(--line);padding-top:9px;margin-top:10px}
+.program-path h5{font:600 13px "HalyardDisplay","Albert Sans",system-ui,sans-serif;margin:0 0 7px}
+.program-note{font-size:11px;line-height:1.4;color:var(--mute);margin:9px 0 0}
+.program-warning{color:var(--warn-ink)}
+.addbox{border:1px solid var(--line2);padding:8px;background:var(--bg)}
+.addbox input{width:100%;margin-bottom:6px}
+.pick{display:block;width:100%;text-align:left;font:inherit;font-size:13px;padding:6px 8px;margin-bottom:4px;background:var(--card);color:var(--ink);border:1px solid var(--line);cursor:pointer}
+.pick:hover,.pick:focus-visible{background:var(--hi);border-color:var(--blue-400)}
+.addbox .ghost{width:100%;margin-top:2px}
+.sg{display:grid;grid-template-columns:44px repeat(5,minmax(90px,1fr));min-width:560px;background:var(--card);border:1px solid var(--line)}
+.sgw{overflow-x:auto}
+.dh{padding:7px;text-align:center;font-weight:600;font-size:13px;background:var(--strip);color:var(--ink)}
+.gut{position:relative;height:440px}
+.gut span{position:absolute;right:6px;font-size:11px;color:var(--mute);transform:translateY(-50%)}
+.dc{position:relative;height:440px;border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 43px,var(--line) 43px,var(--line) 44px)}
+.blk{position:absolute;left:3px;right:3px;background:var(--hi);color:var(--hi-ink);border-left:3px solid var(--blue);padding:2px 6px;font-size:12px;overflow:hidden}
+.blk.bad{background:var(--bad-bg);color:var(--bad-ink);border-left-color:var(--bad-ink)}
+select.sel,input,.f select{font:inherit;padding:7px 10px;background:var(--field);color:var(--ink);border:1px solid var(--line2)}
+input[type=checkbox]{accent-color:var(--blue);width:16px;height:16px;padding:0}
+.rq{background:var(--card);border:1px solid var(--line);padding:16px;margin-bottom:14px}
+.rq .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;background:var(--card);border:1px solid var(--line);padding:16px;margin-bottom:16px}
+.f label{font-size:12px;color:var(--mute);display:flex;flex-direction:column;gap:3px;letter-spacing:.03em}
+.f input{width:100%}
+.f .wide{grid-column:span 2}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:13px;min-width:680px}
+thead th{background:var(--strip);color:var(--ink);font-weight:500;letter-spacing:.03em}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:hover{background:var(--hi)}
+@media (prefers-reduced-motion:no-preference){.col,.card,.tab,button{transition:background .15s,border-color .15s,color .15s,transform .15s,opacity .15s,margin .18s ease,max-height .18s ease,padding .18s ease}.card.dragging{transform:scale(.97)}}
+@media (prefers-reduced-motion:reduce){.card-drop{animation:none}}
+.pill{white-space:nowrap}
+header button.ghost{padding:7px 12px}
+.footer{background:#fff;color:var(--ink);padding:36px 24px;border-top:1px solid var(--line)}
+.footer-content{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:36px;align-items:start}
+.footer-content-info{display:grid;grid-template-columns:minmax(240px,1.3fr) repeat(2,minmax(170px,1fr));gap:36px}
+.footer-content-info-item{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.footer-logo-container{display:flex;justify-content:flex-end;align-items:flex-start;padding-top:2px}
+.footer-content-image img{display:block;width:260px;height:auto;max-width:100%}
+.footer-content-info-item:first-child{gap:10px}
+.footer .p-title{margin:0;color:var(--blue);font-size:14px;font-weight:600;letter-spacing:.04em}
+.footer .p-item{margin:0;color:var(--ink);font-size:14px}
+.footer a{color:inherit;text-decoration:none}
+.footer a:hover,.footer a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.social-icon{display:flex;gap:8px;margin-top:8px}
+.social-icon p{margin:0}
+.footer-social-icon{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line2);font-size:17px;font-weight:600}
+.footer-social-icon.youtube{font-size:12px}
+@media(max-width:900px){.footer-content{grid-template-columns:1fr}.footer-logo-container{justify-content:flex-start}}
+@media(max-width:700px){.footer-content-info{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}.footer-content-info-item:first-child{grid-column:1/-1}}
+@media(max-width:420px){.footer{padding:28px 20px}.footer-content-info{grid-template-columns:1fr;gap:22px}.footer-content-info-item:first-child{grid-column:auto}.footer-content-image img{width:220px}}
+.feedback-launcher{position:fixed;right:20px;bottom:20px;z-index:20;height:52px;min-width:172px;border:0;border-radius:999px;background:#1A1B1E;color:#fff;box-shadow:0 6px 18px rgba(0,12,58,.18);display:flex;align-items:center;justify-content:center;gap:10px;padding:0 18px;font-family:inherit;font-size:15px;font-weight:400;line-height:1;cursor:pointer}
+.feedback-launcher:hover,.feedback-launcher:focus-visible{background:#303134}
+.feedback-launcher svg{width:26px;height:26px;fill:#fff;flex:0 0 auto}
+.feedback-dialog{width:min(440px,calc(100vw - 32px));border:1px solid var(--line2);padding:0;background:var(--card);color:var(--ink);box-shadow:0 18px 48px rgba(0,12,58,.24)}
+.feedback-dialog::backdrop{background:rgba(0,12,58,.38)}
+.feedback-dialog form{display:grid;gap:12px;padding:20px}
+.feedback-dialog-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+.feedback-dialog-header h2{margin:0;font-size:22px}
+.feedback-dialog label{display:grid;gap:5px;font-size:13px;color:var(--mute)}
+.feedback-dialog input,.feedback-dialog select,.feedback-dialog textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--field);border:1px solid var(--line2);padding:9px 10px}
+.feedback-dialog textarea{min-height:140px;resize:vertical}
+.feedback-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+.feedback-actions button{font:inherit;font-size:14px;padding:8px 14px;cursor:pointer}
+.feedback-actions .cancel{border:1px solid var(--line2);background:transparent;color:var(--ink)}
+.feedback-actions .send{border:1px solid var(--blue);background:var(--blue);color:#fff}
+.feedback-fallback{text-align:center;margin:2px 0 0;font-size:12px;color:var(--mute)}
+.feedback-fallback button{border:0;padding:0;background:none;color:var(--ink);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.manual-feedback-fields{display:grid;gap:10px;margin-top:4px}
+.manual-feedback-fields label{display:grid;gap:5px;font-size:13px;color:var(--mute)}
+.manual-feedback-fields input,.manual-feedback-fields textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--field);border:1px solid var(--line2);padding:9px 10px}
+.manual-feedback-fields textarea{min-height:180px;resize:vertical}
+.manual-instructions{margin:0;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<img class="logo" alt="Fulbright" src="data:image/png;base64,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"><h1>Course Planner<small>Catalog 2026-2027</small></h1>
+<nav>
+<button class="tab on" data-t="plan">Planner</button>
+<button class="tab" data-t="sched">Schedule</button>
+<button class="tab" data-t="cat">Catalog</button>
+<button class="tab" data-t="settings">Settings</button>
+</nav>
+<span class="sp"></span>
+</header>
+<main><section id="semesterTracker" class="semester-tracker" aria-label="Current academic semester"></section><div id="app"></div></main>
+<footer class="footer">
+<div class="footer-content">
+<div class="footer-content-info">
+<div class="footer-content-info-item">
+<p class="p-title">Fulbright University Vietnam</p>
+<p class="p-item">Ground floor, Crescent Plaza, 105 Ton Dat Tien,<br>Tan Phu Ward, District 7, Ho Chi Minh City</p>
+<div class="social-icon" aria-label="Social media">
+<p><a href="https://www.facebook.com/FulbrightUniVN/" target="_blank" rel="noopener noreferrer" aria-label="Fulbright on Facebook"><span class="footer-social-icon" aria-hidden="true">f</span></a></p>
+<p><a href="https://www.youtube.com/channel/UC6eXN2T7P2sc7fh4e5AourA" target="_blank" rel="noopener noreferrer" aria-label="Fulbright on YouTube"><span class="footer-social-icon youtube" aria-hidden="true">▶</span></a></p>
+<p><a href="https://www.instagram.com/fulbrightuniversity/" target="_blank" rel="noopener noreferrer" aria-label="Fulbright on Instagram"><span class="footer-social-icon" aria-hidden="true">◎</span></a></p>
+</div>
+</div>
+<div class="footer-content-info-item">
+<p class="p-title">About Fulbright</p>
+<p class="p-item"><a href="https://fulbright.edu.vn/mission/" target="_blank" rel="noopener noreferrer">Mission</a></p>
+<p class="p-item"><a href="https://fsppm.fulbright.edu.vn/en" target="_blank" rel="noopener noreferrer">FSPPM</a></p>
+<p class="p-item"><a href="https://fulbright.edu.vn/origin-story/" target="_blank" rel="noopener noreferrer">Origin Story</a></p>
+<p class="p-item"><a href="https://fulbright.edu.vn/our-team/" target="_blank" rel="noopener noreferrer">Our Team</a></p>
+<p class="p-item"><a href="https://fulbright.edu.vn/statement-of-diversity/" target="_blank" rel="noopener noreferrer">Statement on Diversity</a></p>
+</div>
+<div class="footer-content-info-item">
+<p class="p-title">Life @ Fulbright</p>
+<p class="p-item"><a href="https://fulbright.edu.vn/wellness/" target="_blank" rel="noopener noreferrer">Wellness</a></p>
+<p class="p-item"><a href="https://fulbright.edu.vn/student-life/" target="_blank" rel="noopener noreferrer">Student Life</a></p>
+<p class="p-item"><a href="https://fulbright.edu.vn/learning-support/" target="_blank" rel="noopener noreferrer">Learning Support</a></p>
+<p class="p-item"><a href="https://fulbright.edu.vn/experiential-learning/" target="_blank" rel="noopener noreferrer">Experiential Learning</a></p>
+<p class="p-item"><a href="https://fulbright.edu.vn/cei/" target="_blank" rel="noopener noreferrer">Entrepreneurship &amp; Innovation</a></p>
+<p class="p-item"><a href="https://fulbright.edu.vn/events/" target="_blank" rel="noopener noreferrer">Events</a></p>
+</div>
+</div>
+<div class="footer-logo-container">
+<div class="footer-content-image"><img alt="Fulbright University Vietnam" src="https://onestop.fulbright.edu.vn/cms/delivery/media/MCNECSMDOJ7FE53HRK6IIGCHLWHA"></div>
+</div>
+</div>
+</footer>
+<button class="feedback-launcher" id="feedbackLauncher" type="button" aria-label="Send feedback" title="Send feedback"><svg focusable="false" aria-hidden="true" viewBox="0 0 100 100"><path d="M50 0c27.614 0 50 20.52 50 45.833S77.614 91.667 50 91.667c-8.458 0-16.425-1.925-23.409-5.323-13.33 6.973-21.083 9.839-23.258 8.595-2.064-1.18.114-8.436 6.534-21.767C3.667 65.54 0 56.08 0 45.833 0 20.52 22.386 0 50 0zm4.583 61.667H22.917a2.917 2.917 0 000 5.833h31.666a2.917 2.917 0 000-5.833zm12.5-15.834H22.917a2.917 2.917 0 000 5.834h44.166a2.917 2.917 0 000-5.834zM79.583 30H22.917a2.917 2.917 0 000 5.833h56.666a2.917 2.917 0 000-5.833z"></path></svg><span>Send feedback</span></button>
+<dialog class="feedback-dialog" id="feedbackDialog" aria-labelledby="feedbackTitle">
+<form id="feedbackForm">
+<div class="feedback-dialog-header"><h2 id="feedbackTitle">Send feedback</h2><button class="x" id="feedbackClose" type="button" aria-label="Close feedback form">×</button></div>
+<label>Type<select name="type" required><option value="Bug report">Bug report</option><option value="Feature request">Feature request</option><option value="Usability feedback">Usability feedback</option><option value="Other">Other</option></select></label>
+<label>Subject<input name="subject" required maxlength="120" placeholder="Brief summary"></label>
+<label>Details<textarea name="details" required maxlength="3000" placeholder="Describe the issue or suggestion"></textarea></label>
+<div class="feedback-actions"><button class="cancel" id="feedbackCancel" type="button">Cancel</button><button class="send" type="submit">Send email</button></div>
+<p class="feedback-fallback">Send button does not work? <button id="feedbackManual" type="button">Open manual instructions</button></p>
+</form>
+</dialog>
+<dialog class="feedback-dialog" id="feedbackManualDialog" aria-labelledby="feedbackManualTitle">
+<div class="feedback-dialog-header" style="padding:20px 20px 0"><h2 id="feedbackManualTitle">Send feedback manually</h2><button class="x" id="feedbackManualClose" type="button" aria-label="Close manual instructions">×</button></div>
+<div style="display:grid;gap:12px;padding:20px">
+<p class="manual-instructions">Open your email app, create a new message, and use the details below. You can select each field and copy it.</p>
+<div class="manual-feedback-fields">
+<label>To<input id="manualRecipient" readonly value="khanh.pham.260168@student.fulbright.edu.vn"></label>
+<label>Subject<input id="manualSubject" readonly></label>
+<label>Content<textarea id="manualBody" readonly></textarea></label>
+</div>
+<div class="feedback-actions"><button class="cancel" id="feedbackManualDone" type="button">Close</button></div>
+</div>
+</dialog>
+<dialog class="course-picker" id="coursePickerDialog" aria-labelledby="coursePickerTitle">
+<div class="course-picker-body">
+<div class="course-picker-header"><h2 id="coursePickerTitle">Add course</h2><button class="x" id="coursePickerClose" type="button" aria-label="Close course picker">×</button></div>
+<div class="course-search-wrap"><input class="course-picker-search" id="aq" placeholder="Search code or name" value="" aria-label="Search courses" autocomplete="off"><button class="course-search-clear" id="courseSearchClear" type="button" aria-label="Clear search" title="Clear search" hidden>×</button></div>
+<div class="course-picker-filters" id="coursePickerFilters" aria-label="Filter courses">
+<button type="button" class="course-filter" data-category="E1">E1</button><button type="button" class="course-filter" data-category="E2">E2</button><button type="button" class="course-filter" data-category="E3">E3</button><button type="button" class="course-filter" data-category="E4">E4</button>
+<span aria-hidden="true" style="color:var(--line2)">|</span>
+<button type="button" class="course-filter" data-level="100">100-level</button><button type="button" class="course-filter" data-level="200">200-level</button><button type="button" class="course-filter" data-level="300">300-level</button>
+</div>
+<div class="course-picker-count" id="courseCount" aria-live="polite"></div>
+<div class="course-picker-list" id="pickbody"></div>
+</div>
+</dialog>
+<script src="./catalog-data.js"></script>
+<script type="module">
+const KEY='fulbrightPlanner.v3',DAYS=['M','T','W','R','F'],DN=['Mon','Tue','Wed','Thu','Fri'],TN={F:'fall',S:'spring',U:'summer'};
+const ACADEMIC_TERMS=[
+{id:'fall-2026',name:'Fall 2026',start:'2026-09-07',end:'2026-12-24',milestones:[
+{name:'Convocation',date:'2026-09-06',kind:'event'},
+{name:'Mid-term period',date:'2026-11-02',endDate:'2026-11-06',kind:'milestone'},
+{name:'Fall term ends',date:'2026-12-24',kind:'event'},
+{name:'Christmas Day',date:'2026-12-25',kind:'holiday'}]},
+{id:'spring-2027',name:'Spring 2027',start:'2027-01-11',end:'2027-05-28',milestones:[
+{name:'Term break',date:'2027-02-01',endDate:'2027-02-19',kind:'break'},
+{name:'Lunar New Year',date:'2027-02-04',endDate:'2027-02-12',kind:'holiday'},
+{name:'Mid-term break',date:'2027-03-29',endDate:'2027-04-02',kind:'break'},
+{name:'Hung Kings Day',date:'2027-04-16',kind:'holiday'},
+{name:'Independence & Labor holiday',date:'2027-04-30',endDate:'2027-05-03',kind:'holiday'},
+{name:'Spring term ends',date:'2027-05-28',kind:'event'},
+{name:'Graduation',date:'2027-06-19',kind:'event'}]}
+];
+function calendarDate(value){const [y,m,d]=value.split('-').map(Number);return new Date(y,m-1,d)}
+function startOfDay(date){return new Date(date.getFullYear(),date.getMonth(),date.getDate())}
+function currentAcademicTerm(now){const today=startOfDay(now);for(const term of ACADEMIC_TERMS){const start=calendarDate(term.start),end=calendarDate(term.end);if(today>=start&&today<=end)return term}return null}
+function updateSemesterTracker(){const node=document.querySelector('#semesterTracker');if(!node)return;const today=startOfDay(new Date()),term=currentAcademicTerm(today),milestones=ACADEMIC_TERMS.flatMap(t=>t.milestones.map(m=>({...m,term:t}))).sort((a,b)=>calendarDate(a.date)-calendarDate(b.date));
+let termName='Term break',weekText='No semester in progress',progress=0,next=milestones.find(m=>calendarDate(m.endDate||m.date)>=today);
+if(term){const start=calendarDate(term.start),end=calendarDate(term.end),elapsed=Math.max(0,Math.floor((today-start)/86400000)),total=Math.max(1,Math.floor((end-start)/86400000)+1),week=Math.min(term.id==='spring-2027'?20:16,Math.floor(elapsed/7)+1);progress=Math.min(100,Math.max(0,(elapsed/total)*100));termName=term.name;weekText=`Week ${week} of ${term.id==='spring-2027'?20:16}`;next=term.milestones.map(m=>({...m,term})).concat(milestones.filter(m=>m.term.id!==term.id)).filter(m=>calendarDate(m.endDate||m.date)>=today).sort((a,b)=>calendarDate(a.date)-calendarDate(b.date))[0]}
+let nextLabel='No upcoming milestone';
+if(next){const startLabel=calendarDate(next.date).toLocaleDateString('en-US',{month:'short',day:'numeric'});let endLabel='';if(next.endDate&&next.endDate!==next.date){endLabel=' – '+calendarDate(next.endDate).toLocaleDateString('en-US',{month:'short',day:'numeric'})}nextLabel=next.name+': '+startLabel+endLabel}
+node.innerHTML=`<div><strong class="tracker-term">${termName}</strong></div><div class="tracker-week"><strong>${weekText}</strong>${today.toLocaleDateString('en-US',{weekday:'short',month:'long',day:'numeric',year:'numeric'})}<div class="tracker-progress" aria-label="${Math.round(progress)} percent of the term elapsed"><i style="width:${progress}%"></i></div></div><div class="tracker-next"><strong>Next</strong>${nextLabel}</div>`}
+const CATS={GH:'Core: Global Humanities',MV:'Core: Modern Vietnamese Culture',QUEST:'Core: QUEST',IDEAS:'Core: IDEAS',E1:'Exploratory: E1 Arts and Humanities',E2:'Exploratory: E2 Social Sciences',E3:'Exploratory: E3 Sciences and Engineering',E4:'Exploratory: E4 Mathematics and Computing',STEM:'Exploratory: E3 STEM',MAJ:'Major',CAP:'Major: Capstone',ELE:'Elective'};
+const CATALOG_VERSION='2026-27';
+const COURSE_CATEGORY_GROUPS=[['Core',['GH','MV','QUEST','IDEAS']],['Exploratory',['E1','E2','E3','E4','STEM']],['Major and electives',['MAJ','CAP','ELE']]];
+const MAJORS={ARTS:'Art and Media Studies',CS:'Computer Science',ECON:'Economics',ENG:'Human-Centered Engineering',HIS:'History',IS:'Integrated Sciences',LIT:'Literature',MATH:'Applied Mathematics',PSY:'Psychology',SOCI:'Social Studies',VS:'Vietnam Studies'};
+const PROGRAM_KEYS=[...Object.keys(MAJORS),'BPS','EAS','GSS','STS'];
+const PROGRAM_NAMES={...MAJORS,BPS:'Business, Politics, and Society',EAS:'East Asian Studies',GSS:'Gender and Sexuality Studies',STS:'Science and Technology Studies'};
+const fixed=(label,codes,credits=4)=>({label,codes:Array.isArray(codes)?codes:[codes],credits});
+const pool=(label,credits,options={})=>({label,credits,...options});
+const PROGRAM_REQUIREMENTS={
+ ARTS:{
+  Major:{credits:48,requirements:[fixed('ARTS101 Introduction to Visual Studies','ARTS101'),pool('Foundational 100-level courses (at least two from ARTS102, ARTS103, ARTS105)',12,{program:'ARTS',levels:[1],exclude:['ARTS101'],checks:[{label:'Courses from ARTS102, ARTS103, ARTS105',courses:2,codes:['ARTS102','ARTS103','ARTS105']}]}),pool('Intermediate 200-level courses',12,{program:'ARTS',levels:[2]}),pool('Advanced 300-level courses',12,{program:'ARTS',levels:[3]})],paths:[{label:'Honors capstone',requirements:[fixed('ARTS401 and ARTS402', ['ARTS401','ARTS402'],8)]},{label:'Coursework alternative',requirements:[pool('Additional Art and Media Studies course',4,{program:'ARTS'}),pool('Additional advanced 300-level course',4,{program:'ARTS',levels:[3]})]}]},
+  Minor:{credits:24,requirements:[fixed('ARTS101 Introduction to Visual Studies','ARTS101'),pool('Foundational 100-level courses (one from ARTS102, ARTS103, ARTS105)',8,{program:'ARTS',levels:[1],exclude:['ARTS101'],checks:[{label:'Courses from ARTS102, ARTS103, ARTS105',courses:1,codes:['ARTS102','ARTS103','ARTS105']}]}),pool('Intermediate 200-level courses',8,{program:'ARTS',levels:[2]}),pool('Advanced 300-level course',4,{program:'ARTS',levels:[3]})]}
+ },
+ CS:{
+  Major:{credits:56,requirements:[fixed('CS101 Introduction to Programming','CS101'),fixed('CS201 Data Structures & Algorithms','CS201'),fixed('CS203 Computer Organization','CS203'),fixed('MATH202 Discrete Mathematics','MATH202'),pool('Intermediate 200-level CS courses (CS208 excluded)',12,{program:'CS',levels:[2],exclude:['CS208']}),fixed('CS302 Algorithms & Theory of Computing','CS302'),pool('Advanced CS courses (CS208 may count)',16,{program:'CS',levels:[3],codes:['CS208']})],paths:[{label:'Honors capstone',requirements:[fixed('CS401 and CS402',['CS401','CS402'],8)]},{label:'Additional intermediate courses',requirements:[pool('Intermediate 200-level CS courses (CS208 excluded)',8,{program:'CS',levels:[2],exclude:['CS208']})]},{label:'Additional advanced courses',requirements:[pool('Advanced CS courses (CS208 may count)',8,{program:'CS',levels:[3],codes:['CS208']})]},{label:'Additional intermediate and advanced courses',requirements:[pool('Intermediate 200-level CS course (CS208 excluded)',4,{program:'CS',levels:[2],exclude:['CS208']}),pool('Advanced CS course (CS208 may count)',4,{program:'CS',levels:[3],codes:['CS208']})]}]},
+  Minor:{credits:24,requirements:[pool('One programming course (CS101, CS103, or CS104)',4,{codes:['CS101','CS103','CS104']}),pool('Foundational/Intermediate CS course or MATH202',4,{program:'CS',levels:[1,2],exclude:['CS208'],codes:['MATH202']}),fixed('CS201 Data Structures & Algorithms','CS201'),pool('Intermediate 200-level CS course (CS208 excluded)',4,{program:'CS',levels:[2],exclude:['CS208']}),pool('Intermediate or advanced CS course',4,{program:'CS',levels:[2,3],codes:['CS208']}),pool('Advanced 300-level CS course',4,{program:'CS',levels:[3],codes:['CS208']})]}
+ },
+ ECON:{
+  Major:{credits:48,requirements:[fixed('ECON101 Principles of Economics I','ECON101'),fixed('ECON103 Principles of Economics II','ECON103'),fixed('ECON102 Economic Methods','ECON102'),fixed('ECON209 Econometrics','ECON209'),fixed('ECON201 Microeconomic Analysis','ECON201'),fixed('ECON203 Macroeconomic Analysis','ECON203'),pool('Intermediate or advanced Economics courses',8,{program:'ECON',levels:[2,3]}),pool('Advanced 300-level Economics courses',8,{program:'ECON',levels:[3]})],paths:[{label:'Honors capstone',requirements:[fixed('ECON401 and ECON402',['ECON401','ECON402'],8)]},{label:'Additional advanced coursework',requirements:[pool('Additional advanced 300-level Economics courses',8,{program:'ECON',levels:[3]})]}]},
+  Minor:{credits:24,requirements:[pool('Foundation course (ECON101 or ECON103)',4,{codes:['ECON101','ECON103']}),fixed('ECON102 Economic Methods','ECON102'),pool('Analysis course (ECON201 or ECON203)',4,{codes:['ECON201','ECON203']}),pool('Intermediate or advanced Economics course',4,{program:'ECON',levels:[2,3]}),pool('Advanced 300-level Economics courses',8,{program:'ECON',levels:[3]})]}
+ },
+ HIS:{
+  Major:{credits:44,requirements:[fixed('HIS150 Exploring the Past','HIS150'),pool('Foundational 100-level History courses',8,{program:'HIS',levels:[1],exclude:['HIS150']}),fixed('HIS200 Hands-On History','HIS200'),pool('Intermediate 200-level History courses',8,{program:'HIS',levels:[2]}),pool('Advanced 300-level History courses',8,{program:'HIS',levels:[3]}),pool('History elective at any level',4,{program:'HIS'})],paths:[{label:'Coursework: two advanced courses',requirements:[pool('Additional advanced 300-level History courses',8,{program:'HIS',levels:[3]})]},{label:'Coursework: independent study',requirements:[pool('History independent study',8,{program:'HIS',nameIncludes:'independent study'})]},{label:'Coursework: advanced course and independent study',requirements:[pool('Additional advanced 300-level History course',4,{program:'HIS',levels:[3]}),pool('History independent study',4,{program:'HIS',nameIncludes:'independent study'})]},{label:'Capstone pathway (minimum GPA 3.5 applies)',requirements:[fixed('HIS401 and HIS402',['HIS401','HIS402'],8)]}]},
+  Minor:{credits:24,requirements:[fixed('HIS150 Exploring the Past','HIS150'),fixed('HIS200 Hands-On History','HIS200'),pool('Foundational 100-level History course',4,{program:'HIS',levels:[1],exclude:['HIS150']}),pool('Intermediate 200-level History course',4,{program:'HIS',levels:[2]}),pool('Advanced 300-level History course',4,{program:'HIS',levels:[3]}),pool('Additional History elective',4,{program:'HIS'})]}
+ },
+ ENG:{
+  Major:{credits:72,requirements:[pool('Programming course',4,{codes:['CS101','CS103','CS104']}),pool('Math and basic sciences (at least 12 credits of Math)',24,{programs:['MATH','IS'],levels:[1,2,3],checks:[{label:'Mathematics courses',credits:12,program:'MATH'}]}),pool('Human-Centered Engineering courses (at least three advanced)',36,{program:'ENG',checks:[{label:'Advanced 300-level ENG courses',credits:12,levels:[3]}]})],paths:[{label:'Honors capstone',requirements:[fixed('ENG401 and ENG402',['ENG401','ENG402'],8)]},{label:'Coursework alternative',requirements:[pool('Additional ENG course at any level',4,{program:'ENG'}),pool('Additional advanced 300-level ENG course',4,{program:'ENG',levels:[3]})]}]},
+  Minor:{credits:24,requirements:[pool('Six Human-Centered Engineering courses (at least three intermediate or above)',24,{program:'ENG',minCourses:6,checks:[{label:'Intermediate 200-level or above courses',courses:3,minLevel:2}]})]}
+ },
+ IS:{
+  Major:{credits:48,requirements:[fixed('IS101 Introductory Biology','IS101'),fixed('IS105 General Chemistry','IS105'),pool('Mathematics and Computer Science courses',8,{programs:['MATH','CS']}),pool('Applied Integrated Sciences (at least four advanced courses)',24,{program:'IS',exclude:['IS101','IS105'],checks:[{label:'Advanced 300-level IS courses',courses:4,levels:[3]}]})],paths:[{label:'Honors capstone',requirements:[fixed('IS401 and IS402',['IS401','IS402'],8)]},{label:'Coursework alternative (two courses, one advanced)',requirements:[pool('Additional applied IS courses',8,{program:'IS',exclude:['IS101','IS105'],minCourses:2,checks:[{label:'Advanced 300-level IS course',courses:1,levels:[3]}]})]}]},
+  Minor:{credits:24,requirements:[fixed('IS101 Introductory Biology','IS101'),fixed('IS105 General Chemistry','IS105'),pool('Applied Mathematics or Computer Science course',4,{programs:['MATH','CS']}),pool('Applied Integrated Sciences (at least two advanced)',12,{program:'IS',exclude:['IS101','IS105'],checks:[{label:'Advanced 300-level IS courses',courses:2,levels:[3]}]})]}
+ },
+ LIT:{
+  Major:{credits:44,requirements:[pool('LIT10X Introduction to Literary Studies',4,{program:'LIT',codes:['LIT10X','LIT101'],nameIncludes:'introduction to literary studies'}),fixed('LIT201 Critical Methods in Literary Studies','LIT201'),pool('Intermediate 200-level Literature courses',12,{program:'LIT',levels:[2]}),pool('Advanced 300-level Literature courses',12,{program:'LIT',levels:[3]}),pool('Additional Literature elective',4,{program:'LIT'})],paths:[{label:'Honors capstone',requirements:[fixed('LIT401 and LIT402',['LIT401','LIT402'],8)]},{label:'Coursework alternative',requirements:[pool('Additional Literature course at any level',4,{program:'LIT'}),pool('Additional advanced 300-level Literature course',4,{program:'LIT',levels:[3]})]}]},
+  Minor:{credits:24,requirements:[pool('LIT10X Introduction to Literary Studies',4,{program:'LIT',codes:['LIT10X','LIT101'],nameIncludes:'introduction to literary studies'}),fixed('LIT201 Critical Methods in Literary Studies','LIT201'),pool('Advanced 300-level Literature courses',8,{program:'LIT',levels:[3]}),pool('Literature courses at any level',8,{program:'LIT'})]}
+ },
+ MATH:{
+  Major:{credits:56,requirements:[fixed('MATH101 Calculus','MATH101'),fixed('MATH103 Linear Algebra','MATH103'),fixed('MATH104 Multivariable Calculus','MATH104'),fixed('MATH105 Introduction to Statistics','MATH105'),pool('Pure Mathematics course',4,{codes:['MATH302','MATH307','MATH312']}),pool('Intermediate 200-level Mathematics courses',8,{program:'MATH',levels:[2]}),pool('Advanced 300-level Mathematics courses',8,{program:'MATH',levels:[3]}),pool('Applied Mathematics electives (at least one at 200-level or above)',8,{program:'MATH',exclude:['MATH101','MATH103','MATH104','MATH105','MATH302','MATH307','MATH312','MATH311'],checks:[{label:'Applied elective at 200-level or above',credits:4,minLevel:2}] }),fixed('MATH311 Research and Writing Seminar','MATH311')],paths:[{label:'Honors capstone',requirements:[fixed('MATH401 and MATH402',['MATH401','MATH402'],8)]},{label:'Coursework alternative',requirements:[pool('Additional advanced 300-level Mathematics courses',8,{program:'MATH',levels:[3]})]}]},
+  Minor:{credits:24,requirements:[pool('At least six Mathematics courses; at least three at 200-level or above and one at 300-level',24,{program:'MATH',minCourses:6,checks:[{label:'200-level or above',credits:12,minLevel:2},{label:'300-level or above',credits:4,minLevel:3}]})]}
+ },
+ PSY:{
+  Major:{credits:48,requirements:[fixed('PSY101 Introduction to Psychology','PSY101'),fixed('SOCI105 Social Science Research Methods','SOCI105')],paths:[{label:'Regular pathway',requirements:[pool('Intermediate 200-level Psychology courses',24,{program:'PSY',levels:[2]}),pool('Advanced 300-level Psychology courses',16,{program:'PSY',levels:[3]})]},{label:'Approved capstone pathway',requirements:[pool('Intermediate 200-level Psychology courses',24,{program:'PSY',levels:[2]}),pool('Advanced 300-level Psychology courses',8,{program:'PSY',levels:[3]}),fixed('PSY401 and PSY402',['PSY401','PSY402'],8)]}]},
+  Minor:{credits:24,requirements:[fixed('PSY101 Introduction to Psychology','PSY101'),fixed('SOCI105 Social Science Research Methods','SOCI105'),pool('Intermediate 200-level Psychology courses',12,{program:'PSY',levels:[2]}),pool('Advanced 300-level Psychology course',4,{program:'PSY',levels:[3]})]}
+ },
+ SOCI:{
+  Major:{credits:44,requirements:[fixed('SOCI102 Social Inquiry','SOCI102'),fixed('SOCI105 Social Science Research Methods','SOCI105'),pool('Foundational theory course',4,{codes:['PSY112','PSY233']}),pool('Six Social Studies courses (at least two advanced)',24,{programs:['SOCI'],codes:['ARTS103','ARTS209','ARTS303','ARTS313','BPS201','HIS216','HIS311','HIS312','LIT210','LIT314','PSY112','PSY233','VS213','VS306','VS307'],checks:[{label:'Advanced 300-level courses',courses:2,levels:[3]}]}),pool('Capstone I or additional Social Studies course',4,{program:'SOCI',codes:['SOCI401']}),pool('Capstone II or additional Social Studies course (at least one additional course advanced)',4,{program:'SOCI',codes:['SOCI402']})]},
+  Minor:{credits:24,requirements:[fixed('SOCI102 Social Inquiry','SOCI102'),fixed('SOCI105 Social Science Research Methods','SOCI105'),pool('Foundational theory course',4,{codes:['PSY112','PSY233']}),pool('Three Social Studies courses (at least one advanced)',12,{programs:['SOCI'],codes:['ARTS103','ARTS209','ARTS303','ARTS313','BPS201','HIS216','HIS311','HIS312','LIT210','LIT314','PSY112','PSY233','VS213','VS306','VS307'],checks:[{label:'Advanced 300-level course',courses:1,levels:[3]}]})]}
+ },
+ VS:{
+  Major:{credits:52,requirements:[fixed('VS205 Theory & Methods in Vietnam Studies','VS205'),pool('Foundational 100-level Vietnam Studies courses',8,{program:'VS',levels:[1]}),pool('Introductory language course',4,{codes:['VS106']}),pool('Intermediate language course',4,{codes:['VS206']}),pool('Intermediate 200-level Vietnam Studies courses',12,{program:'VS',levels:[2],exclude:['VS205','VS206']}),pool('Advanced 300-level Vietnam Studies courses',12,{program:'VS',levels:[3]})],paths:[{label:'Coursework pathway',requirements:[pool('Vietnam Studies elective at any level',4,{program:'VS'}),pool('Advanced 300-level Vietnam Studies course',4,{program:'VS',levels:[3]})]},{label:'Capstone pathway',requirements:[fixed('VS401 and VS402',['VS401','VS402'],8)]}]},
+  Minor:{credits:24,requirements:[fixed('VS205 Theory & Methods in Vietnam Studies','VS205'),pool('Introductory language course',4,{codes:['VS106','VS206']}),pool('Foundational 100-level Vietnam Studies course',4,{program:'VS',levels:[1],exclude:['VS106','VS206']}),pool('Intermediate 200-level Vietnam Studies course',4,{program:'VS',levels:[2],exclude:['VS205','VS206']}),pool('Advanced 300-level Vietnam Studies course',4,{program:'VS',levels:[3]}),pool('Additional Vietnam Studies course (six-course total)',4,{program:'VS'})]}
+ },
+ BPS:{Minor:{credits:24,requirements:[pool('Foundational course (BPS101 or BUS101)',4,{codes:['BPS101','BUS101']}),pool('Economics foundation (ECON101 or ECON103)',4,{codes:['ECON101','ECON103']}),pool('Four additional courses across Business, Policy, and Society (at least two advanced)',16,{codes:['ECON205','ECON211','ECON213','ECON215','ECON316','PSY207','SOCI220','ECON305','ECON318','ECON312','BPS202','PSY305','BPS201','ECON201','ECON203','ECON214','HIS204','ECON306','ECON315','ECON317','ECON309','SOCI314','SOCI320','HIS210','HIS311','SOCI214','SOCI211','SOCI216','SOCI218','SOCI308','SOCI319'],minCourses:4,checks:[{label:'Business pillar courses',courses:2,codes:['ECON205','ECON211','ECON213','ECON215','ECON316','PSY207','SOCI220','ECON305','ECON318','ECON312','BPS202','PSY305','BPS201']},{label:'Policy pillar courses',courses:1,codes:['ECON201','ECON203','ECON214','HIS204','ECON306','ECON315','ECON317','ECON309','SOCI314','SOCI320']},{label:'Society pillar courses',courses:1,codes:['HIS210','HIS311','SOCI214','SOCI211','SOCI216','SOCI218','SOCI308','SOCI319']},{label:'Advanced 300-level courses',courses:2,levels:[3]}]})],notes:['The catalog also requires Core and Exploratory requirements; this planner does not assess those cohort-dependent requirements.']}},
+ STS:{Minor:{credits:24,requirements:[fixed('SOCI211 Introduction to STS','SOCI211'),pool('Intermediate 200-level or higher IS, ENG, or CS courses',8,{programs:['IS','ENG','CS'],minLevel:2}),pool('STS-tagged courses (at least one advanced)',8,{codes:['SOCI305','SOCI308','SOCI202','ECON205','ENG102','VS214','PSY310','IS109','IS209','SOCI320'],checks:[{label:'Advanced 300-level course',courses:1,levels:[3]}]}),fixed('STS Senior Seminar (course to be offered)','STS3XX')] }},
+ GSS:{Minor:{credits:24,requirements:[pool('GS101 (cross-listed as LIT108 or SOCI219)',4,{codes:['GS101','LIT108','SOCI219']}),pool('Intermediate 200-level or higher GSS courses',8,{codes:['ARTS304','HIS311','LIT105','LIT210','LIT311','LIT313','LIT315','SOCI218','SOCI219','SOCI309','VS221','LIT317'],minLevel:2}),pool('Advanced 300-level GSS courses',8,{codes:['ARTS304','HIS311','LIT311','LIT313','LIT315','SOCI309','LIT317'],levels:[3]}),pool('GSS elective at any level',4,{codes:['ARTS304','HIS311','LIT105','LIT210','LIT311','LIT313','LIT315','SOCI218','SOCI219','SOCI309','VS221','LIT317']})],checks:[{label:'GSS courses from at least two disciplines',minDistinctPrefixes:2,exclude:['LIT108','SOCI219']}],notes:['Courses must be letter-graded and completed with at least C-. Grades are not tracked in this planner.']}},
+ EAS:{Minor:{credits:24,requirements:[pool('East Asian language course',4,{codes:['VS106','VS206']}),fixed('HIS104 Modern East Asia','HIS104'),pool('Intermediate 200-level or higher EAS courses',8,{codes:['ARTS211','ARTS214','ARTS304','ARTS307','HIS206','HIS304','HIS311','SOCI219','SOCI317','SOCI320','VS205','VS206','VS307'],minLevel:2}),pool('Advanced 300-level EAS course',4,{codes:['ARTS304','ARTS307','HIS304','HIS311','SOCI317','SOCI320','VS307'],levels:[3]}),pool('EAS elective at any level',4,{codes:['ARTS211','ARTS214','ARTS304','ARTS307','HIS206','HIS304','HIS311','SOCI219','SOCI317','SOCI320','VS205','VS206','VS307']})],checks:[{label:'EAS courses distributed across two areas (max two per area)',minDistinctPrefixes:2,maxPerPrefix:2,exclude:['HIS104','VS106','VS206']}],notes:['The language requirement may also be satisfied by approved transfer credit or an official proficiency test; those are not tracked here.']}}
+};
+function catOf(c){return c.cat==='STEM'?'E3':c.cat}
+let CATALOG=window.COURSE_CATALOG;if(!CATALOG)throw new Error('Unable to load the bundled course catalog.');if(location.protocol!=='file:'){try{CATALOG=await fetch('./catalog.json').then(r=>{if(!r.ok)throw new Error('Unable to load catalog.json');return r.json()})}catch(e){console.error('Unable to load catalog.json; using the bundled course catalog.',e)}}
+function seed(){const courses=Object.entries(CATALOG).map(([code,d])=>({...d,code,offered:'FS',days:'',start:'',end:''}));
+const n=['Fall 2026','Spring 2027','Fall 2027','Spring 2028','Fall 2028','Spring 2029','Fall 2029','Spring 2030'];
+const plan={"CORE-GH":"s1","CORE-MV":"s2","CS101":"s1","ECON101":"s1","CORE105":"s2","CS103":"s2","CS201":"s2","ARTS101":"s2"},semOrder={};
+courses.forEach(c=>{if(plan[c.code]){if(!semOrder[plan[c.code]])semOrder[plan[c.code]]=[];semOrder[plan[c.code]].push(c.code)}});
+return{courses,sems:n.map((x,i)=>({id:'s'+(i+1),name:x})),plan,semOrder,completed:{},catalogVersion:CATALOG_VERSION,programs:[{id:'p1',type:'Major',area:'CS'}]}}
+let S=load(),V={tab:'plan',sem:null,visible:null},armed=false;
+const termIndex=s=>{const m=s.name.match(/(Fall|Spring|Summer)\s+(\d{4})/i);if(!m)return-1;const season=m[1].toLowerCase();return +m[2]*2+(season==='spring'?1:season==='summer'?2:0)};
+function defaultVisibleSemesters(){if(!S.sems.length)return[];const currentTerm=currentAcademicTerm(new Date());if(currentTerm){const currentName=termIndex({name:currentTerm.name});let before=-1,after=-1;S.sems.forEach((s,i)=>{const score=termIndex(s);if(score<=currentName)before=i;if(score>=currentName&&after<0)after=i});const first=before>=0?before:(after>=0?after:0),next=S.sems[first+1]?first+1:first;return [S.sems[first].id,S.sems[next].id].filter((id,i,a)=>a.indexOf(id)===i)}return S.sems.slice(0,2).map(s=>s.id)}
+if(!V.visible)V.visible=defaultVisibleSemesters();
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.courses)&&Array.isArray(o.sems)){
+if(!Array.isArray(o.programs)){const area=MAJORS[o.major]?o.major:'CS';o.programs=[{id:'p1',type:'Major',area}]}
+o.programs=o.programs.map((p,i)=>({id:p.id||'p'+(i+1),type:p.type==='Minor'?'Minor':'Major',area:PROGRAM_KEYS.includes(p.area||p.prefix||'')?p.area||p.prefix:''}));
+o.courses=o.courses.map(c=>{const base=CATALOG[c.code]||{};const course={...base,...c,description:typeof c.description==='string'&&c.description.trim()?c.description:(base.description||''),programs:Array.isArray(c.programs)?c.programs:(base.programs||[])};delete course.work;return course});
+o.completed=o.completed&&typeof o.completed==='object'?o.completed:{};delete o.grade;delete o.major;
+o.catalogVersion=CATALOG_VERSION;
+const storedOrder=o.semOrder&&typeof o.semOrder==='object'?o.semOrder:{};
+o.semOrder={};o.sems.forEach(s=>{const assigned=o.courses.filter(c=>o.plan[c.code]===s.id).map(c=>c.code),saved=Array.isArray(storedOrder[s.id])?storedOrder[s.id].filter(code=>assigned.includes(code)):[];o.semOrder[s.id]=[...new Set([...saved,...assigned])]});
+return o}}}catch(e){console.error('Unable to load the saved course planner; starting from the sample plan.',e)}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){console.error('Unable to save the course planner.',e)}}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tm=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};
+const term=n=>/^spring/i.test(n)?'S':/^summer/i.test(n)?'U':'F';
+const semIdx=id=>S.sems.findIndex(s=>s.id===id);
+const byCode=c=>S.courses.find(x=>x.code===c);
+const inSem=id=>{const order=S.semOrder&&S.semOrder[id]||[];return S.courses.filter(c=>S.plan[c.code]===id).sort((a,b)=>{const ai=order.indexOf(a.code),bi=order.indexOf(b.code);return(ai<0?Number.MAX_SAFE_INTEGER:ai)-(bi<0?Number.MAX_SAFE_INTEGER:bi)})};
+function placeCourse(code,sid,index){if(!sid)return;
+Object.keys(S.semOrder).forEach(id=>{S.semOrder[id]=S.semOrder[id].filter(x=>x!==code)});
+S.plan[code]=sid;
+const assigned=S.courses.filter(c=>S.plan[c.code]===sid&&c.code!==code).map(c=>c.code),order=S.semOrder[sid]||[];
+const normalized=[...new Set([...order.filter(x=>assigned.includes(x)),...assigned])];
+if(index===undefined||index===null)index=normalized.length;
+normalized.splice(Math.max(0,Math.min(index,normalized.length)),0,code);
+S.semOrder[sid]=normalized}
+function courseDropIndex(col,y,code){const cards=[...col.querySelectorAll('.card')].filter(c=>c.dataset.code!==code);
+for(let i=0;i<cards.length;i++){const r=cards[i].getBoundingClientRect();if(y<r.top+r.height/2)return i}
+return cards.length}
+function showDropPosition(col,index,code,space){document.querySelectorAll('.col').forEach(c=>{c.classList.remove('drop-empty');c.style.removeProperty('--drop-space')});
+document.querySelectorAll('.card.drop-before,.card.drop-after').forEach(c=>c.classList.remove('drop-before','drop-after'));
+col.style.setProperty('--drop-space',space+'px');
+const cards=[...col.querySelectorAll('.card')].filter(c=>c.dataset.code!==code);
+if(index<cards.length)cards[index].classList.add('drop-before');else if(cards.length)cards[cards.length-1].classList.add('drop-after');else col.classList.add('drop-empty')}
+const sumCr=a=>a.reduce((s,c)=>s+c.credits,0);
+function clash(a,b){return !!(a.days&&b.days&&a.start&&b.start&&[...a.days].some(d=>b.days.includes(d))&&tm(a.start)<tm(b.end)&&tm(b.start)<tm(a.end))}
+function warns(c){const sid=S.plan[c.code];if(!sid)return[];
+const i=semIdx(sid),t=term(S.sems[i].name),w=[];
+if(!c.offered.includes(t))w.push('Not offered in '+TN[t]);
+ c.prereqs.forEach(cl=>{const alts=cl.filter(byCode);if(!alts.length)return;if(!alts.some(p=>S.completed[p]||S.plan[p]&&semIdx(S.plan[p])<i))w.push('Needs '+alts.join(' or ')+' earlier')});
+S.courses.forEach(o=>{if(o!==c&&S.plan[o.code]===sid&&clash(c,o))w.push('Time clash with '+o.code)});
+return w}
+function card(c){const w=warns(c);
+return `<article class="card${w.length?' warn':''}" draggable="true" data-code="${esc(c.code)}">
+<div class="top"><b>${esc(c.code)}</b><span class="card-actions"><button class="card-description-toggle" type="button" data-course-description aria-label="View ${esc(c.code)} description" aria-expanded="false" title="View course description"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5m0-8h.01"></path></svg></button><button class="x" data-unplace="${esc(c.code)}" title="Remove from plan" aria-label="Remove ${esc(c.code)} from plan">×</button></span></div>
+<div class="nm">${esc(c.name)}</div>
+<div class="course-card-description" hidden>${courseTags(c)}<p>${esc(c.description||'Description unavailable.')}</p></div>
+${w.map(x=>`<p class="w">${esc(x)}</p>`).join('')}
+</article>`}
+function normalizedSearch(value){return String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function levenshtein(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;const d=Array.from({length:m+1},()=>Array(n+1).fill(0));for(let i=0;i<=m;i++)d[i][0]=i;for(let j=0;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function fuzzyCourseScore(course,query){if(!query)return 0;const hay=normalizedSearch(course.code+' '+course.name),needle=normalizedSearch(query);if(hay.includes(needle))return 100-Math.abs(hay.indexOf(needle));const needleWords=needle.split(' ').filter(Boolean),hayWords=hay.split(' ').filter(Boolean);if(needleWords.every(word=>hayWords.some(token=>token.includes(word)||levenshtein(word,token)<=Math.max(1,Math.floor(word.length*.25)))))return 82;return -1}
+function courseLevel(code){const digits=String(code).match(/(\d{3})/);return digits?digits[1][0]+'00':''}
+function courseLevelNumber(c){const level=Number(courseLevel(c.code).charAt(0));return Number.isFinite(level)?level:0}
+function programRuleMatches(rule,c){
+ const code=String(c.code||'').replace(/\s+/g,'').toUpperCase(),tags=Array.isArray(c.programs)?c.programs:[],level=courseLevelNumber(c),name=String(c.name||'').toLowerCase();
+ const codes=rule.codes||[],codeMatch=codes.some(x=>String(x).replace(/\s+/g,'').toUpperCase()===code),nameMatch=!!rule.nameIncludes&&name.includes(rule.nameIncludes.toLowerCase());
+ const hasTags=!!(rule.program||rule.programs),tagMatch=rule.program?tags.includes(rule.program):rule.programs?rule.programs.some(x=>tags.includes(x)):false;
+ const matchesLevel=(!rule.levels||rule.levels.includes(level))&&(rule.minLevel===undefined||level>=rule.minLevel)&&(rule.maxLevel===undefined||level<=rule.maxLevel);
+ if(rule.exclude&&rule.exclude.some(x=>String(x).replace(/\s+/g,'').toUpperCase()===code))return false;
+ if(hasTags&&rule.codes)return(tagMatch&&matchesLevel)||codeMatch||nameMatch;
+ if(hasTags)return tagMatch&&matchesLevel;
+ if(codes.length||nameMatch)return(codeMatch||nameMatch)&&matchesLevel;
+ return matchesLevel;
+}
+function plannedCourses(){return S.courses.filter(c=>!!S.plan[c.code])}
+function allocateRequirements(requirements,courses){
+ const used=new Set(),results=requirements.map((requirement,index)=>({requirement,index,courses:[],credits:0}));
+ results.slice().sort((a,b)=>{
+  const aCount=courses.filter(c=>programRuleMatches(a.requirement,c)).length,bCount=courses.filter(c=>programRuleMatches(b.requirement,c)).length;
+  return aCount-bCount||a.index-b.index
+ }).forEach(result=>{
+  const candidates=courses.filter(c=>!used.has(c.code)&&programRuleMatches(result.requirement,c)).sort((a,b)=>a.code.localeCompare(b.code));
+  for(const c of candidates){if(result.credits+c.credits>result.requirement.credits)continue;result.courses.push(c);result.credits+=c.credits;used.add(c.code);if(result.credits>=result.requirement.credits)break}
+ });
+ return{results,used,courses:results.flatMap(r=>r.courses),credits:results.reduce((n,r)=>n+r.credits,0),required:requirements.reduce((n,r)=>n+r.credits,0)}
+}
+function requirementChecks(result){
+ const r=result.requirement,checks=r.checks||[];
+ return checks.map(check=>{
+  const eligible=result.courses.filter(c=>programRuleMatches(check,c)),amount=check.credits?eligible.reduce((n,c)=>n+c.credits,0):eligible.length,target=check.credits||check.courses||0;
+  return{label:check.label,amount,target,unit:check.credits?'cr':'courses',complete:amount>=target}
+ })
+}
+function allocationComplete(allocation){
+ return allocation.results.every(r=>r.credits>=r.requirement.credits&&r.courses.length>=(r.requirement.minCourses||0)&&requirementChecks(r).every(check=>check.complete))
+}
+function formatRequirementRows(allocation){
+ return allocation.results.map(result=>{
+  const r=result.requirement,details=[`${result.credits}/${r.credits} cr`];
+  if(r.minCourses)details.push(`${result.courses.length}/${r.minCourses} courses`);
+  const checks=requirementChecks(result);
+  return `<div class="program-requirement"><div class="program-requirement-head"><strong>${esc(r.label)}</strong><span>${details.join(' · ')}</span></div>${result.courses.length?`<small>Planned: ${result.courses.map(c=>esc(c.code)).join(', ')}</small>`:''}${checks.map(c=>`<small>${c.complete?'✓':'○'} ${esc(c.label)}: ${c.amount}/${c.target} ${c.unit}</small>`).join('')}</div>`
+ }).join('')
+}
+function programCard(p,priorPrograms,planned){
+ const definition=PROGRAM_REQUIREMENTS[p.area]&&PROGRAM_REQUIREMENTS[p.area][p.type];
+ if(!definition)return{markup:`<article class="program-card"><div class="program-card-head"><h4>${esc(p.type)} requirements</h4></div><p class="program-note">Choose a program to see its curriculum requirements.</p></article>`,used:new Set()};
+ const allRules=[...definition.requirements,...(definition.paths||[]).flatMap(path=>path.requirements)];
+ const blocked=new Set();
+ priorPrograms.forEach(prior=>{
+  const used=prior.used,shared=planned.filter(c=>used.has(c.code)&&allRules.some(r=>programRuleMatches(r,c))).sort((a,b)=>a.code.localeCompare(b.code));
+  let credits=0;
+  shared.forEach(c=>{if(credits+c.credits>8)blocked.add(c.code);else credits+=c.credits})
+ });
+ const available=planned.filter(c=>!blocked.has(c.code)),base=allocateRequirements(definition.requirements,available),baseCodes=base.used;
+ const paths=(definition.paths||[]).map(path=>{
+  const allocation=allocateRequirements(path.requirements,available.filter(c=>!baseCodes.has(c.code)));
+  return{...path,allocation}
+ });
+ const bestPath=paths.slice().sort((a,b)=>{
+  const aDone=allocationComplete(a.allocation),bDone=allocationComplete(b.allocation);
+  return Number(bDone)-Number(aDone)||(b.allocation.credits/Math.max(1,b.allocation.required))-(a.allocation.credits/Math.max(1,a.allocation.required))
+ })[0];
+ const totalCredits=base.credits+(bestPath?bestPath.allocation.credits:0),totalRequired=base.required+(bestPath?bestPath.allocation.required:0);
+ const selectedCourses=[...base.courses,...(bestPath?bestPath.allocation.courses:[])];
+ const complete=allocationComplete(base)&&(!bestPath||allocationComplete(bestPath.allocation));
+ const checks=(definition.checks||[]).map(check=>{
+  const excluded=check.exclude||[],courses=selectedCourses.filter(c=>!excluded.includes(c.code.replace(/\s+/g,''))),prefixes=courses.map(c=>String(c.code).match(/^[A-Za-z]+/)[0]),counts=prefixes.reduce((out,key)=>(out[key]=(out[key]||0)+1,out),{});
+  const distinct=Object.keys(counts).length,maxOK=!check.maxPerPrefix||Object.values(counts).every(n=>n<=check.maxPerPrefix),ok=distinct>=(check.minDistinctPrefixes||0)&&maxOK;
+  return{label:check.label,ok,amount:distinct,target:check.minDistinctPrefixes||0,maxOK}
+ });
+ const overallComplete=complete&&checks.every(c=>c.ok),percent=totalRequired?Math.min(100,totalCredits/totalRequired*100):0;
+ const pathsMarkup=paths.map(path=>{
+  const done=allocationComplete(path.allocation);
+  return `<div class="program-path"><h5>${esc(path.label)}${done?' · planned':''}</h5><div class="program-requirements">${formatRequirementRows(path.allocation)}</div></div>`
+ }).join('');
+ const notices=[...(definition.notes||[]),'Only letter-graded courses count toward program requirements; this planner tracks planned courses, not grades or completed credits.'];
+ if(p.type==='Major'&&bestPath&&bestPath.label.toLowerCase().includes('capstone'))notices.push('Capstone credit counts only after both capstone courses are completed; eligibility and the 80-credit threshold are not tracked here.');
+ if(p.area==='VS')notices.push('Approved language-test or external-credit exemptions are not tracked.');
+ if(blocked.size)notices.push(`${blocked.size} planned course${blocked.size===1?' is':'s are'} not counted here because of the 8-credit double-counting limit with another selected program.`);
+ return{markup:`<article class="program-card"><div class="program-card-head"><h4>${esc(p.type)} · ${esc(PROGRAM_NAMES[p.area])}</h4><span class="program-progress">${overallComplete?'Requirements planned':`${totalCredits}/${totalRequired} credits planned`}</span></div><div class="program-progress-track" role="progressbar" aria-label="${esc(p.type+' '+PROGRAM_NAMES[p.area]+' progress')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(percent)}"><i style="width:${percent}%"></i></div><div class="program-requirements">${formatRequirementRows(base)}</div>${pathsMarkup}${checks.map(c=>`<p class="program-note${c.ok?'':' program-warning'}">${c.ok?'✓':'○'} ${esc(c.label)}${c.target?`: ${c.amount}/${c.target} disciplines`:''}${c.maxOK?'':' · maximum two courses per area exceeded'}</p>`).join('')}${notices.map(note=>`<p class="program-note">${esc(note)}</p>`).join('')}</article>`,used:new Set(selectedCourses.map(c=>c.code))}
+}
+function courseTags(c){const categoryTag=['E1','E2','E3','E4'].includes(catOf(c))?catOf(c):'',levelTag=courseLevel(c.code);return `<div class="course-result-tags">${categoryTag?`<span class="course-result-tag">${categoryTag}</span>`:''}${levelTag?`<span class="course-result-tag">${levelTag}-level</span>`:''}<span class="course-result-tag">${esc(CATS[catOf(c)]||catOf(c))}</span></div>`}
+function pickList(){const q=normalizedSearch(V.aq||''),category=V.pickerCategory||'',level=V.pickerLevel||'';
+const matches=S.courses.filter(c=>{if(S.plan[c.code])return false;if(category&&catOf(c)!==category)return false;if(level&&courseLevel(c.code)!==level)return false;if(!q)return true;return fuzzyCourseScore(c,q)>=0}).map(c=>({c,score:fuzzyCourseScore(c,q)})).sort((a,b)=>q?b.score-a.score||a.c.code.localeCompare(b.c.code):a.c.code.localeCompare(b.c.code)).map(({c})=>c);
+const count=$('#courseCount');if(count)count.textContent=`${matches.length} ${matches.length===1?'course':'courses'} available`;
+return matches.map(c=>`<div class="course-pick-item"><div class="course-pick-row"><button class="pick" data-pick="${esc(c.code)}"><b>${esc(c.code)}</b><span class="course-result-name">${esc(c.name)}</span></button><button type="button" class="course-more" aria-label="Show course details" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 7 8 7-8"></path></svg></button></div><div class="course-pick-details" hidden>${courseTags(c)}<p class="course-result-description">${esc(c.description||'Description unavailable.')}</p></div></div>`).join('')||'<p class="course-picker-empty">No matching courses.</p>'}
+function semCol(s){const cs=inSem(s.id),credits=sumCr(cs),overload=credits>20;
+return `<section class="col${overload?' warn':''}" data-sem="${s.id}"><h3>${esc(s.name)}<button class="x" data-del="${s.id}" title="Remove semester" aria-label="Remove ${esc(s.name)}">×</button></h3>
+<div class="stat"><b>${credits}</b> earned credits</div>
+${overload?`<p class="msg" role="alert">${credits} credits exceeds the 20-credit semester limit.</p>`:''}
+${cs.map(card).join('')}<button class="plus" data-add="${s.id}" aria-label="Add course to ${esc(s.name)}">+</button></section>`}
+function adjacentTermName(name,direction){const match=String(name||'').match(/(\w+)\s+(\d{4})/);if(!match)return direction<0?'Previous semester':'Next semester';const season=match[1].toLowerCase(),year=Number(match[2]);if(direction<0)return season==='fall'?'Spring '+year:season==='spring'?'Fall '+(year-1):'Fall '+year;return season==='fall'?'Spring '+(year+1):season==='spring'?'Fall '+year:'Fall '+year}
+function adjacentSemesterSlot(position){const visible=V.visible||defaultVisibleSemesters(),first=S.sems.findIndex(s=>s.id===visible[0]),last=S.sems.findIndex(s=>s.id===visible[visible.length-1]);const existing=position==='left'?S.sems[first-1]:S.sems[last+1],edge=position==='left'?S.sems[0]:S.sems[S.sems.length-1],name=existing?existing.name:adjacentTermName(edge&&edge.name,position==='left'?-1:1);return `<button class="semester-slot${position==='left'?' previous':''}" data-add-slot="${position}" aria-label="Add semester ${esc(name)}"><span>Add semester</span><strong>+ ${esc(name)}</strong></button>`}
+function programsPanel(){
+ const planned=plannedCourses(),prior=[];
+ const entries=S.programs.map(p=>{
+  const controls=`<div class="program-entry"><select class="sel" data-program="${esc(p.id)}" data-field="type" aria-label="Program type"><option value="Major"${p.type==='Major'?' selected':''}>Major</option><option value="Minor"${p.type==='Minor'?' selected':''}>Minor</option></select><select class="sel" data-program="${esc(p.id)}" data-field="area" aria-label="${p.type}"><option value="">Choose a program</option>${PROGRAM_KEYS.map(k=>`<option value="${k}"${p.area===k?' selected':''}>${k} — ${esc(PROGRAM_NAMES[k])}</option>`).join('')}</select><button class="x" data-remove-program="${esc(p.id)}" title="Remove ${p.type.toLowerCase()}" aria-label="Remove ${p.type.toLowerCase()}">×</button></div>`;
+  const card=programCard(p,prior,planned);
+  if(card.used.size)prior.push({used:card.used});
+  return{controls,card:card.markup}
+ });
+ return `<section class="rq"><div class="hd"><h3 style="margin:0">Your major and minor</h3><button type="button" class="ghost" data-add-program>Add major or minor</button></div>${entries.length?`<div class="program-list">${entries.map(entry=>entry.controls).join('')}</div><div class="program-cards">${entries.map(entry=>entry.card).join('')}</div>`:'<p class="empty">No major or minor selected.</p>'}</section>`
+}
+function planner(){const nw=S.courses.reduce((a,c)=>a+warns(c).length,0)+S.sems.filter(s=>sumCr(inSem(s.id))>20).length;
+const planned=S.courses.filter(c=>S.plan[c.code]),visible=(V.visible||defaultVisibleSemesters()).map(id=>S.sems.find(s=>s.id===id)).filter(Boolean),earliestTerm=Math.min(...S.sems.map(termIndex).filter(index=>index>=0)),canAddPrevious=Number.isFinite(earliestTerm)&&earliestTerm>2026*2;
+const board=S.sems.length?`${canAddPrevious?adjacentSemesterSlot('left'):''}${visible.map(semCol).join('')}${adjacentSemesterSlot('right')}`:`<button class="semester-slot" data-add-slot="initial" aria-label="Add semester Fall 2026"><span>Add semester</span><strong>+ Fall 2026</strong></button>`;
+return `<div class="sum"><span class="pill">${sumCr(planned)} planned credits</span><span class="pill">${planned.length} courses planned</span><span class="pill${nw?' w':''}">${nw} warning${nw===1?'':'s'}</span></div>
+${programsPanel()}
+<div class="board">${board}</div>
+<p class="empty">Drag a course within its semester to reorder it, or drag it to another semester to move it.</p>`}
+function schedule(){if(!S.sems.find(s=>s.id===V.sem))V.sem=S.sems[0]&&S.sems[0].id;
+const cs=inSem(V.sem),H0=8,PX=44;
+const cols=DAYS.map(d=>`<div class="dc">${cs.filter(c=>c.start&&c.days.includes(d)).map(c=>{const top=(tm(c.start)-H0*60)/60*PX,h=(tm(c.end)-tm(c.start))/60*PX,bad=cs.some(o=>o!==c&&clash(c,o));
+return `<div class="blk${bad?' bad':''}" style="top:${top}px;height:${h}px"><b>${esc(c.code)}</b> ${c.start}-${c.end}</div>`}).join('')}</div>`).join('');
+const gut=`<div class="gut">${[...Array(11)].map((_,i)=>`<span style="top:${i*PX}px">${H0+i}:00</span>`).join('')}</div>`;
+const nt=cs.filter(c=>!c.start);
+return `<div class="sum"><select class="sel" id="semsel" aria-label="Semester">${S.sems.map(s=>`<option value="${s.id}"${s.id===V.sem?' selected':''}>${esc(s.name)}</option>`).join('')}</select></div>
+${cs.length?`<div class="sgw"><div class="sg"><div class="dh"></div>${DN.map(d=>`<div class="dh">${d}</div>`).join('')}${gut}${cols}</div></div>`:'<p class="empty">No courses in this semester yet.</p>'}
+${nt.length?`<p class="empty">No set time: ${nt.map(c=>esc(c.code)).join(', ')}</p>`:''}
+<p class="empty">Red blocks overlap another class. Add/drop closes 4:00 PM Friday of Week 2.</p>`}
+function settings(){return `<h2>Settings</h2><p class="empty">Embedded course catalog version: ${CATALOG_VERSION}.</p>
+<section class="rq"><h3>Sample plan</h3><p>Restore the planner to its sample courses and schedule.</p><button class="ghost" id="reset">${armed?'Click again to confirm':'Reset to sample plan'}</button></section>`}
+function catalog(){return `<h2>Add a course</h2>
+<form class="f" id="addc">
+<label>Code<input name="code" required placeholder="CS450"></label>
+<label class="wide">Name<input name="name" required></label>
+<label>Credits<input name="credits" type="number" min="1" max="8" value="4" required></label>
+<label class="wide">Counts toward<select name="cat">${COURSE_CATEGORY_GROUPS.map(([label,keys])=>`<optgroup label="${label}">${keys.map(k=>`<option value="${k}">${CATS[k]}</option>`).join('')}</optgroup>`).join('')}</select></label>
+<label>Offered<select name="offered"><option value="FS">Fall and spring</option><option value="F">Fall only</option><option value="S">Spring only</option><option value="FSU">Fall, spring, summer</option><option value="U">Summer only</option></select></label>
+<label class="wide">Program tags (comma-separated codes)<input name="programs" placeholder="CS, MATH"></label>
+<label class="wide">Prerequisites (comma separated, / for alternatives)<input name="prereqs" placeholder="CS101, MATH104 / MATH105"></label>
+<label>Days<input name="days" placeholder="MW or TR"></label>
+<label>Start<input name="start" type="time"></label>
+<label>End<input name="end" type="time"></label>
+<button class="pri" type="submit">Add course</button></form>
+<p class="empty">The embedded course catalog stores program tags explicitly. Add comma-separated tags for courses that count toward majors or minors. Meeting times and term offerings are not specified by the catalog.</p>
+<form class="f" id="settime"><label>Course code<input name="code" required list="codes"></label><datalist id="codes">${S.courses.map(c=>`<option value="${esc(c.code)}">`).join('')}</datalist>
+<label>Days<input name="days" placeholder="MW or TR"></label><label>Start<input name="start" type="time"></label><label>End<input name="end" type="time"></label>
+<label>Offered<select name="offered"><option value="FS">Fall and spring</option><option value="F">Fall only</option><option value="S">Spring only</option><option value="FSU">Fall, spring, summer</option><option value="U">Summer only</option></select></label>
+<button class="pri" type="submit">Set time and terms</button></form>
+<form class="f" id="settags"><label>Course code<input name="code" required list="codes"></label>
+<label class="wide">Program tags (comma-separated codes)<input name="programs" placeholder="CS, MATH"></label>
+<button class="pri" type="submit">Update program tags</button></form>
+<div class="tw"><table><thead><tr><th>Code</th><th>Name</th><th>Description</th><th>Cr</th><th>Category</th><th>Program tags</th><th>Offered</th><th>Prereqs</th><th>Time</th><th></th></tr></thead><tbody>
+${S.courses.map(c=>`<tr><td>${esc(c.code)}</td><td>${esc(c.name)}</td><td class="catalog-description">${esc(c.description||'Description unavailable.')}</td><td>${c.credits}</td><td>${esc(CATS[catOf(c)]||catOf(c))}</td><td>${esc((c.programs||[]).join(', '))||'—'}</td><td>${c.offered}</td><td>${esc(c.prereqs.map(a=>a.join(' / ')).join(', '))||'None'}${c.note?`<br><small class="empty">${esc(c.note)}</small>`:''}</td><td>${c.start?esc(c.days)+' '+c.start+'-'+c.end:'None'}</td><td><button class="x" data-rm="${esc(c.code)}" aria-label="Delete ${esc(c.code)}">×</button></td></tr>`).join('')}</tbody></table></div>`}
+function render(){$('#app').innerHTML=({plan:planner,sched:schedule,cat:catalog,settings})[V.tab]();
+document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===V.tab));
+updateSemesterTracker();
+save()}
+function prevSem(){const first=S.sems[0],name=adjacentTermName(first&&first.name,-1),sem={id:'s'+Date.now(),name};S.sems.unshift(sem);return sem}
+function nextSem(add){const last=S.sems[S.sems.length-1],name=add==='U'?'Summer '+(last?Number((last.name.match(/\d{4}/)||[])[0])+1:2026):last?adjacentTermName(last.name,1):'Fall 2026';const sem={id:'s'+Date.now(),name};S.sems.push(sem);return sem}
+document.addEventListener('click',e=>{const t=e.target;
+if(t.dataset.t){V.tab=t.dataset.t;armed=false;render()}
+else if(t.id==='reset'){if(armed){S=seed();armed=false}else armed=true;render()}
+else if(t.closest&&t.closest('[data-add-program]')){const p={id:'p'+Date.now(),type:'Major',area:''};S.programs.push(p);render();const n=document.querySelector(`[data-program="${p.id}"][data-field="area"]`);if(n)n.focus()}
+else if(t.closest&&t.closest('[data-remove-program]')){const id=t.closest('[data-remove-program]').dataset.removeProgram;S.programs=S.programs.filter(p=>p.id!==id);render()}
+else if(t.dataset.addSlot){const position=t.dataset.addSlot,visible=V.visible||defaultVisibleSemesters();
+if(position==='left'){const first=S.sems.findIndex(s=>s.id===visible[0]);if(first>0){visible.unshift(S.sems[first-1].id)}else{const sem=prevSem();visible.unshift(sem.id)}}
+else{const last=S.sems.findIndex(s=>s.id===visible[visible.length-1]);if(last>=0&&last<S.sems.length-1)visible.push(S.sems[last+1].id);else{nextSem();visible.push(S.sems[S.sems.length-1].id)}}
+V.visible=[...new Set(visible)];render()}
+else if(t.closest&&t.closest('[data-course-description]')){const button=t.closest('[data-course-description]'),description=button.closest('.card').querySelector('.course-card-description'),expanded=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!expanded));button.setAttribute('aria-label',(expanded?'View ':'Hide ')+button.closest('.card').dataset.code+' description');button.title=expanded?'View course description':'Hide course description';description.hidden=expanded}
+else if(t.dataset.unplace){const code=t.dataset.unplace;delete S.plan[code];Object.keys(S.semOrder).forEach(id=>S.semOrder[id]=S.semOrder[id].filter(x=>x!==code));render()}
+else if(t.closest&&t.closest('[data-pick]')){placeCourse(t.closest('[data-pick]').dataset.pick,V.add);V.add=null;V.aq='';const picker=$('#coursePickerDialog');if(picker&&picker.open)picker.close();render()}
+else if(t.dataset.add!==undefined){V.add=t.dataset.add||null;V.aq='';V.pickerCategory='';V.pickerLevel='';document.querySelectorAll('.course-filter').forEach(b=>b.classList.remove('on'));const picker=$('#coursePickerDialog');if(picker){const sem=S.sems.find(s=>s.id===V.add);$('#coursePickerTitle').textContent=sem?'Add course to '+sem.name:'Add course';$('#aq').value='';$('#courseSearchClear').hidden=true;$('#pickbody').innerHTML=pickList();picker.show();const anchor=t.getBoundingClientRect(),gap=10,width=picker.offsetWidth,height=picker.offsetHeight,left=anchor.right+gap+width<=window.innerWidth?anchor.right+gap:anchor.left-width-gap,top=Math.max(12,Math.min(anchor.top,window.innerHeight-height-12));picker.style.left=Math.max(12,Math.min(left,window.innerWidth-width-12))+'px';picker.style.top=top+'px';picker.style.bottom='auto';$('#aq').focus()}}
+else if(t.dataset.del){const id=t.dataset.del;S.sems=S.sems.filter(s=>s.id!==id);for(const k in S.plan)if(S.plan[k]===id)delete S.plan[k];delete S.semOrder[id];render()}
+else if(t.dataset.rm){const c=t.dataset.rm;S.courses=S.courses.filter(x=>x.code!==c);delete S.plan[c];delete S.completed[c];Object.keys(S.semOrder).forEach(id=>S.semOrder[id]=S.semOrder[id].filter(x=>x!==c));S.courses.forEach(x=>x.prereqs=x.prereqs.map(cl=>cl.filter(p=>p!==c)).filter(cl=>cl.length));render()}});
+document.addEventListener('change',e=>{const t=e.target;
+if(t.dataset.move!==undefined){if(t.value)S.plan[t.dataset.move]=t.value;else delete S.plan[t.dataset.move];render()}
+else if(t.id==='semsel'){V.sem=t.value;render()}
+else if(t.dataset.program&&t.dataset.field){const p=S.programs.find(x=>x.id===t.dataset.program);if(p){if(t.dataset.field==='area')p.area=PROGRAM_KEYS.includes(t.value)?t.value:'';else if(t.dataset.field==='type')p.type=t.value==='Minor'?'Minor':'Major';render()}}
+});
+document.addEventListener('submit',e=>{if(e.target.id==='settime'){e.preventDefault();const f=new FormData(e.target),c=byCode(f.get('code').trim().toUpperCase());if(!c){alert('Unknown course code.');return}
+const d=(f.get('days')||'').toUpperCase().split('').filter(x=>DAYS.includes(x)).join(''),st=f.get('start'),en=f.get('end');
+if(d&&st&&en&&tm(en)>tm(st)){c.days=d;c.start=st;c.end=en}c.offered=f.get('offered');render();return}
+if(e.target.id==='settags'){e.preventDefault();const f=new FormData(e.target),c=byCode(f.get('code').trim().toUpperCase());if(!c){alert('Unknown course code.');return}
+const programs=(f.get('programs')||'').split(',').map(k=>k.trim().toUpperCase()).filter(Boolean),unknown=programs.filter(k=>!PROGRAM_KEYS.includes(k));if(unknown.length){alert('Unknown program code(s): '+unknown.join(', '));return}
+c.programs=[...new Set(programs)];render();return}
+if(e.target.id!=='addc')return;e.preventDefault();
+const f=new FormData(e.target),code=f.get('code').trim().toUpperCase();
+if(byCode(code)){alert(code+' already exists.');return}
+const days=(f.get('days')||'').toUpperCase().split('').filter(d=>DAYS.includes(d)).join(''),st=f.get('start'),en=f.get('end'),timed=days&&st&&en&&tm(en)>tm(st),programs=(f.get('programs')||'').split(',').map(k=>k.trim().toUpperCase()).filter(Boolean);
+const unknown=programs.filter(k=>!PROGRAM_KEYS.includes(k));if(unknown.length){alert('Unknown program code(s): '+unknown.join(', '));return}
+S.courses.push({code,name:f.get('name').trim(),credits:+f.get('credits'),cat:f.get('cat'),programs:[...new Set(programs)],offered:f.get('offered'),
+note:'',prereqs:f.get('prereqs').split(',').map(p=>p.split('/').map(q=>q.trim().toUpperCase()).filter(Boolean)).filter(a=>a.length),days:timed?days:'',start:timed?st:'',end:timed?en:''});render()});
+let drag=null,dragPreview=null,dragSpace=64;
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect(),preview=c.cloneNode(true);drag=c.dataset.code;dragSpace=r.height+8;c.style.setProperty('--drag-card-height',r.height+'px');c.offsetHeight;c.classList.add('dragging');preview.classList.remove('dragging','card-drop');preview.classList.add('drag-preview');preview.style.width=r.width+'px';preview.setAttribute('aria-hidden','true');document.body.appendChild(preview);dragPreview=preview;e.dataTransfer.setDragImage(preview,e.clientX-r.left,e.clientY-r.top);e.dataTransfer.setData('text/plain',drag);e.dataTransfer.effectAllowed='move'}});
+document.addEventListener('dragover',e=>{const col=e.target.closest&&e.target.closest('.col');if(!col||!drag)return;e.preventDefault();e.dataTransfer.dropEffect='move';document.querySelectorAll('.col.over').forEach(x=>x!==col&&x.classList.remove('over'));col.classList.add('over');showDropPosition(col,courseDropIndex(col,e.clientY,drag),drag,dragSpace)});
+document.addEventListener('drop',e=>{const col=e.target.closest&&e.target.closest('.col');if(!col||!drag)return;e.preventDefault();const code=drag,sid=col.dataset.sem,index=courseDropIndex(col,e.clientY,code);if(sid)placeCourse(code,sid,index);drag=null;render();if(sid&&matchMedia('(prefers-reduced-motion: no-preference)').matches){const moved=[...document.querySelectorAll('.card')].find(x=>x.dataset.code===code);if(moved){moved.classList.add('card-drop');moved.addEventListener('animationend',()=>moved.classList.remove('card-drop'),{once:true})}}});
+document.addEventListener('dragend',e=>{drag=null;const c=e.target.closest&&e.target.closest('.card');if(c)c.classList.remove('dragging');if(dragPreview){dragPreview.remove();dragPreview=null}document.querySelectorAll('.col.over').forEach(x=>x.classList.remove('over'));document.querySelectorAll('.col').forEach(x=>{x.classList.remove('drop-empty');x.style.removeProperty('--drop-space')});document.querySelectorAll('.card.drop-before,.card.drop-after').forEach(x=>x.classList.remove('drop-before','drop-after'))});
+document.addEventListener('input',e=>{if(e.target.id==='aq'){V.aq=e.target.value;const clear=$('#courseSearchClear');if(clear)clear.hidden=!V.aq;$('#pickbody').innerHTML=pickList()}});
+const coursePickerDialog=$('#coursePickerDialog');
+function closeCoursePicker(){V.add=null;V.aq='';V.pickerCategory='';V.pickerLevel='';if(coursePickerDialog.open)coursePickerDialog.close()}
+$('#coursePickerClose').addEventListener('click',closeCoursePicker);
+$('#courseSearchClear').addEventListener('click',()=>{V.aq='';$('#aq').value='';$('#courseSearchClear').hidden=true;$('#pickbody').innerHTML=pickList();$('#aq').focus()});
+document.addEventListener('pointerdown',e=>{if(coursePickerDialog.open&&!coursePickerDialog.contains(e.target)&&!e.target.closest('[data-add]'))closeCoursePicker()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&coursePickerDialog.open){e.preventDefault();closeCoursePicker()}});
+document.addEventListener('click',e=>{const more=e.target.closest&&e.target.closest('.course-more');if(more){const details=more.closest('.course-pick-row').nextElementSibling,expanded=more.getAttribute('aria-expanded')==='true';more.setAttribute('aria-expanded',String(!expanded));more.setAttribute('aria-label',expanded?'Show course details':'Hide course details');details.hidden=expanded;return}
+const category=e.target.closest&&e.target.closest('[data-category]');if(category){const active=category.classList.contains('on');V.pickerCategory=active?'':category.dataset.category;document.querySelectorAll('[data-category]').forEach(b=>b.classList.toggle('on',!active&&b===category));$('#pickbody').innerHTML=pickList();return}
+const level=e.target.closest&&e.target.closest('[data-level]');if(level){const active=level.classList.contains('on');V.pickerLevel=active?'':level.dataset.level;document.querySelectorAll('[data-level]').forEach(b=>b.classList.toggle('on',!active&&b===level));$('#pickbody').innerHTML=pickList()}});
+const feedbackDialog=$('#feedbackDialog'),feedbackForm=$('#feedbackForm');
+$('#feedbackLauncher').addEventListener('click',()=>feedbackDialog.showModal());
+$('#feedbackClose').addEventListener('click',()=>feedbackDialog.close());
+$('#feedbackCancel').addEventListener('click',()=>feedbackDialog.close());
+feedbackDialog.addEventListener('click',e=>{if(e.target===feedbackDialog)feedbackDialog.close()});
+function feedbackPayload(){const f=new FormData(feedbackForm),type=f.get('type'),subject=f.get('subject').trim(),details=f.get('details').trim();const ua=navigator.userAgent||'';let browser='Unknown browser',engine='Unknown engine';
+if(/Edg\//.test(ua)){browser='Microsoft Edge'}else if(/Chrome|CriOS/.test(ua)&&!/Chromium/.test(ua)){browser='Chrome'}else if(/Chromium/.test(ua)){browser='Chromium'}else if(/Firefox|FxiOS/.test(ua)){browser='Firefox'}else if(/Safari/.test(ua)){browser='Safari'}
+if(/AppleWebKit/.test(ua)){engine='WebKit'}if(/Gecko/.test(ua)&&!/like Gecko/.test(ua)){engine='Gecko'}if(/Chrome|Chromium|Edg\//.test(ua)){engine='Blink'}
+const browserBrand=navigator.userAgentData&&Array.isArray(navigator.userAgentData.brands)?navigator.userAgentData.brands.map(b=>`${b.brand} ${b.version}`).join(', '):'';
+const technical=`Browser: ${browser}${browserBrand?` (${browserBrand})`:''}\nBrowser engine: ${engine}\nPlatform: ${navigator.platform||'Unknown'}\nLanguage: ${navigator.language||'Unknown'}\nTime zone: ${Intl.DateTimeFormat().resolvedOptions().timeZone||'Unknown'}\nViewport: ${window.innerWidth} x ${window.innerHeight} px\nScreen: ${window.screen.width} x ${window.screen.height} px\nDevice pixel ratio: ${window.devicePixelRatio||1}\nTouch support: ${navigator.maxTouchPoints>0?'Yes':'No'}\nUser agent: ${ua}`;
+const mailSubject=`Course Planner feedback - ${subject}`,mailBody=`Type: ${type}\nSubject: ${subject}\n\nDetails:\n${details}\n\nAdditional information:\nPage: ${location.href}\nSection: ${V.tab}\nSubmitted: ${new Date().toISOString()}\n${technical}`;return{mailSubject,mailBody}}
+feedbackForm.addEventListener('submit',e=>{e.preventDefault();if(!feedbackForm.reportValidity())return;const {mailSubject,mailBody}=feedbackPayload();window.location.href=`mailto:khanh.pham.260168@student.fulbright.edu.vn?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;feedbackDialog.close()});
+const feedbackManualDialog=$('#feedbackManualDialog');
+$('#feedbackManual').addEventListener('click',()=>{if(!feedbackForm.reportValidity())return;const {mailSubject,mailBody}=feedbackPayload();$('#manualSubject').value=mailSubject;$('#manualBody').value=mailBody;feedbackManualDialog.showModal()});
+$('#feedbackManualClose').addEventListener('click',()=>feedbackManualDialog.close());
+$('#feedbackManualDone').addEventListener('click',()=>feedbackManualDialog.close());
+feedbackManualDialog.addEventListener('click',e=>{if(e.target===feedbackManualDialog)feedbackManualDialog.close()});
+render();
+</script>
+</body>
+</html>
